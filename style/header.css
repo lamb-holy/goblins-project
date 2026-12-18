@@ -1,0 +1,774 @@
+/* ================================
+   1. КОЛЬОРОВІ ЗМІННІ
+================================ */
+
+
+:root {
+    color-scheme: light;
+
+    /* Основні фони */
+    --bg: #D7D0BA;
+    --surface: #EAE5D5;
+    --surface-alt: #C8C0A8;
+
+    /* Текст */
+    --text: #172820;
+    --text-muted: #596357;
+
+    /* Акценти */
+    --accent: #6D526F;
+    --accent-hover: #57415A;
+
+    /* Декоративні кольори */
+    --gold: #81704F;
+    --border: #B7AD91;
+
+    /* Хедер */
+    --header-bg: #172820;
+    --header-text: #D7D0BA;
+
+    /* Футер */
+    --footer-bg: #172820;
+    --footer-text: #D7D0BA;
+
+    /* Тіні */
+    --card-shadow: 0 8px 25px rgba(23, 40, 32, 0.12);
+    --soft-shadow: 0 4px 15px rgba(23, 40, 32, 0.08);
+
+    /* Інше */
+    --radius: 12px;
+    --transition: 0.3s ease;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Основні фони */
+    --bg: #172820c8;
+    --surface: #24382D;
+    --surface-alt: #35483A;
+
+    /* Текст */
+    --text: #E5DFCC;
+    --text-muted: #BDB9A5;
+
+    /* Акценти */
+    --accent: #A17BA3;
+    --accent-hover: #BD96BF;
+
+    /* Декоративні кольори */
+    --gold: #B39A6B;
+    --border: #526354;
+
+    /* Хедер */
+    --header-bg: #101C17;
+    --header-text: #E5DFCC;
+
+    /* Футер */
+    --footer-bg: #101C17;
+    --footer-text: #E5DFCC;
+
+    /* Тіні */
+    --card-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    --soft-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+}
+
+
+
+/* ================================
+   2. ЗАГАЛЬНІ СТИЛІ
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Montserrat", sans-serif;
+    line-height: 1.7;
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+/* a:hover {
+    color: var(--accent-hover);
+} */
+
+img {
+    max-width: 100%;
+}
+
+.main {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+}
+
+.title {
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 800;
+    margin-bottom: 22px;
+    line-height: 1.25;
+}
+
+.title::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 3px;
+    background-color: var(--accent);
+    margin-top: 14px;
+}
+
+.text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.9;
+}
+
+
+[data-item] {
+    cursor: pointer;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+[data-item]:hover {
+    transform: scale(1.08);
+    filter: brightness(1.15);
+}
+
+.inventory-item {
+    position: relative;
+    padding-right: 42px;
+}
+
+.inventory-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: color var(--transition),
+                background var(--transition);
+}
+
+.inventory-remove:hover {
+    color: #C65B55;
+    background: rgba(198, 91, 85, 0.12);
+}
+
+
+
+
+
+
+
+
+/* Спільний контейнер */
+.fixed {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 500;
+
+    width: 125px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    color: var(--header-text);
+    background: var(--header-bg);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+
+    transition: width 0.45s ease;
+}
+
+/* Розширений стан */
+.fixed.expanded {
+    width: 352px;
+}
+
+/* Нижня частина з кнопками */
+.fixed-buttons {
+    width: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 8px;
+}
+
+/* Кнопка прокрутки */
+.scroll-top {
+    width: 45px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    text-decoration: none;
+    font-size: 30px;
+    transition: 0.3s;
+}
+
+/* Кнопка інвентаря */
+.inventory-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+
+    color: var(--header-text);
+    font-size: 26px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.inventory-toggle:hover,
+.scroll-top:hover {
+    transform: translateY(-4px);
+}
+
+/* Вікно інвентаря */
+.inventory {
+    display: flex;
+    flex-direction: column;
+
+    width: 350px;
+    max-height: min(65vh, 550px);
+
+    color: var(--text);
+    background: var(--surface);
+
+    border-bottom: 1px solid var(--gold);
+
+    overflow: hidden;
+
+    /* Початковий прихований стан */
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        max-height 0.45s ease,
+        opacity 0.3s ease,
+        transform 0.45s ease;
+}
+
+/* Відкритий інвентар */
+.inventory.open {
+    max-height: min(65vh, 550px);
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Заголовок */
+.inventory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-shrink: 0;
+    padding: 16px 18px;
+
+    background: var(--header-bg);
+    color: var(--header-text);
+    border-bottom: 1px solid var(--gold);
+}
+
+/* Кнопка закриття */
+.inventory-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    color: var(--header-text);
+    background: transparent;
+    border: none;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    transition: color var(--transition),
+                transform var(--transition);
+}
+
+.inventory-close:hover {
+    color: var(--accent-hover);
+    transform: rotate(90deg);
+}
+
+/* Список предметів */
+.inventory-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 15px;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+/* Окремий предмет */
+.inventory-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    min-height: 85px;
+    padding: 10px;
+
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: border-color var(--transition),
+                background var(--transition),
+                transform var(--transition);
+}
+
+.inventory-item:hover {
+    border-color: var(--gold);
+    transform: translateX(-3px);
+}
+
+.inventory-item.equipped {
+    border: 2px solid var(--accent);
+    background: var(--surface-alt);
+}
+
+/* Зображення предмета */
+.inventory-item img {
+    flex-shrink: 0;
+
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+}
+
+/* Назва й опис */
+.inventory-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.inventory-item-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.inventory-item-description {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+/* Підказка */
+.inventory-hint {
+    margin: 0;
+    padding: 0;
+
+    color: var(--text-muted);
+
+    font-size: 0.65rem;
+}
+
+/* Предмет біля курсора */
+.held-item {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    width: 48px;
+    height: 48px;
+
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.held-item[hidden] {
+    display: none;
+}
+
+.held-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Адаптив */
+@media (max-width: 600px) {
+    .inventory {
+        right: 12px;
+        bottom: 82px;
+        width: min(350px, calc(100vw - 24px));
+        max-height: 65vh;
+    }
+
+    .inventory-toggle {
+        right: 15px;
+        bottom: 15px;
+        width: 50px;
+        height: 50px;
+    }
+
+    .held-item {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+
+@media (max-width: 600px) {
+    .fixed {
+        right: 12px;
+        bottom: 15px;
+    }
+
+    .inventory {
+        width: min(350px, calc(100vw - 26px));
+    }
+
+    .inventory.open {
+        max-height: 65vh;
+    }
+
+    .fixed-buttons {
+        min-height: 52px;
+    }
+
+    .inventory-toggle {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+
+
+
+
+
+
+/* ================================
+   3. HEADER
+================================ */
+
+.header {
+    min-height: 85px;
+    padding: 12px 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background-color: var(--header-bg);
+    color: var(--header-text);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.logo {
+    width: 60px;
+    height: auto;
+    object-fit: contain;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-item a {
+    color: var(--header-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    position: relative;
+}
+
+.nav-item a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+
+    width: 0;
+    height: 2px;
+    background-color: var(--gold);
+
+    transition: var(--transition);
+}
+
+.nav-item a:hover::after {
+    width: 100%;
+}
+
+.nav-item a.active {
+    color: var(--gold);
+}
+
+.nav-item a.active::after {
+    width: 100%;
+}
+
+.header-holder {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    /* height: 45px; */
+}
+
+.order-btn {
+    padding: 11px 18px;
+    background-color: var(--accent);
+    color: white;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.order-btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.forever {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+#theme-toggle {
+    background: transparent;
+    color: var(--header-text);
+    font-size: 1.3rem;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+#theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: rotate(15deg);
+}
+
+
+.forever {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    color: var(--header-text);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.forever span {
+    position: relative;
+    z-index: 2;
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.forever i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    font-size: 56px;
+    color: var(--gold);
+
+    transform: translate(-50%, -50%);
+    animation: forever-spin 5s linear infinite;
+}
+
+@keyframes forever-spin {
+    from {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+}
+
+
+.goblin-counter {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 5px 15px;
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+}
+
+
+
+/* Бургерна кнопка */
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 101;
+}
+
+.burger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: var(--header-text);
+    border-radius: 3px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Анімація перетворення на хрестик */
+.burger.active span:nth-child(1) {
+    transform: translateY(9.5px) rotate(45deg);
+}
+
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.active span:nth-child(3) {
+    transform: translateY(-9.5px) rotate(-45deg);
+}
+
+/* Мобільна версія */
+@media (max-width: 900px) {
+    .burger {
+        display: flex;
+    }
+
+    .header {
+        position: relative;
+        justify-content: space-between;
+    }
+
+    .nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        padding: 20px;
+        background: var(--header-bg);
+        border-top: 1px solid var(--border);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.3s ease,
+                    transform 0.3s ease,
+                    visibility 0.3s ease;
+
+        z-index: 100;
+    }
+
+    .nav.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .navigation {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .nav-item {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-item a {
+        display: block;
+        padding: 10px;
+    }
+
+    /* Додаткові елементи хедера */
+    .order-btn {
+        display: none;
+    }
+
+    .forever {
+        display: none;
+    }
+}

@@ -1,2 +1,607 @@
-@import url("./style/header.css");
-@import url("./style/footer.css");
+/* @import url("./style/header.css");
+@import url("./style/footer.css"); */
+
+
+
+/* ================================
+   4. HERO
+================================ */
+
+.hero {
+    min-height: 590px;
+    padding: 50px 8%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    text-align: right;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(25, 22, 23, 0.94),
+            rgba(25, 22, 23, 0.65)
+        ),
+        url("images/hero.jpg") 0% 50% / auto no-repeat,
+        black;
+
+    color: #F5F0E8;
+    border-radius: 0 0 18px 18px;
+}
+
+/* Декоративна рамка */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(179, 154, 117, 0.45);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.hero-title {
+    max-width: 750px;
+    font-size: clamp(2.4rem, 5vw, 4.3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.hero-title span {
+    color: #C47B7E;
+}
+
+.hero .text {
+    max-width: 600px;
+    color: #D6C9BA;
+    font-size: 1.05rem;
+}
+
+.main-btns {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.main-btns button,
+.please button {
+    padding: 14px 25px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.about-us-btn {
+    background-color: var(--accent);
+    color: white;
+}
+
+.about-us-btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-3px);
+}
+
+.choose-btn {
+    background: transparent;
+    border: 1px solid #C7B394 !important;
+    color: #F5F0E8;
+}
+
+.choose-btn:hover {
+    background-color: #F5F0E8;
+    color: #292526;
+}
+
+
+/* ================================
+   5. ABOUT US
+================================ */
+
+.about-us {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    padding: 90px 0;
+}
+
+.who,
+.why {
+    background-color: var(--surface);
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--soft-shadow);
+}
+
+.who p,
+.why p {
+    text-align: justify;
+}
+
+.why span {
+    color: var(--accent);
+    font-weight: 800;
+}
+
+/* .why sup {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+} */
+
+
+.note-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.note-trigger {
+    padding: 0 3px;
+    color: var(--accent);
+    background: none;
+    border: none;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.note-trigger:hover {
+    color: var(--accent-hover);
+}
+
+.note-popup {
+    position: absolute;
+    z-index: 20;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    width: 260px;
+    padding: 13px 16px;
+
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    box-shadow: var(--card-shadow);
+
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.5;
+
+    transform: translateX(-50%);
+}
+
+.note-popup::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    border: 7px solid transparent;
+    border-top-color: var(--surface);
+    transform: translateX(-50%);
+}
+
+.note-popup[hidden] {
+    display: none;
+}
+
+
+
+/* ================================
+   6. CALL TO ACTION
+================================ */
+
+.please {
+    padding: 55px 7%;
+    margin: 15px 0 90px;
+
+    background-color: var(--accent);
+    color: white;
+
+    border-radius: var(--radius);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.please h2 {
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    max-width: 650px;
+    line-height: 1.4;
+}
+
+.please a {
+    background-color: var(--surface);
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.please a:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-3px);
+}
+
+
+/* ================================
+   7. SERVICES
+================================ */
+
+.services {
+    padding-bottom: 90px;
+}
+
+.services > .text {
+    max-width: 850px;
+    margin-bottom: 35px;
+}
+
+.cards-holder {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+
+    box-shadow: var(--card-shadow);
+
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 30px rgba(41, 37, 38, 0.14);
+}
+
+.card-img {
+    width: 100%;
+    height: 220px;
+    display: block;
+    object-fit: cover;
+    background-color: var(--surface-alt);
+}
+
+.card-title {
+    font-size: 1.1rem;
+    padding: 22px 22px 5px;
+    color: var(--text);
+}
+
+.card .text {
+    padding: 5px 22px 25px;
+    font-size: 0.85rem;
+}
+
+
+/* ================================
+   8. REVIEWS
+================================ */
+
+.reviews {
+    padding: 75px 0;
+    border-top: 1px solid var(--border);
+}
+
+.reviews-holder {
+    --visible: 4;
+    --review-gap: 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+}
+
+.reviews-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.reviews-track {
+    display: flex;
+    gap: var(--review-gap);
+    transition: transform 0.45s ease;
+    will-change: transform;
+}
+
+.review-card {
+    flex: 0 0 calc(
+        (100% - (var(--visible) - 1) * var(--review-gap))
+        / var(--visible)
+    );
+
+    min-height: 240px;
+    padding: 24px 20px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--soft-shadow);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.review-stars {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.review-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.review-name {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.reviews-description {
+    margin-bottom: 30px;
+}
+
+.review-arrow {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent);
+
+    font-size: 1.2rem;
+}
+
+.review-arrow:hover {
+    background-color: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.review-arrow:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+
+/* ================================
+   9. ORDER FORM
+================================ */
+
+.oformyty {
+    padding: 70px 8%;
+    background-color: var(--surface);
+    /* border: 1px solid var(--border); */
+    border-radius: var(--radius);
+    margin-bottom: 80px;
+}
+
+
+/* html {
+    scroll-behavior: smooth;
+} */
+
+#oformyty {
+    scroll-margin-top: 100px;
+}
+
+/* .oformyty {
+    padding: 80px 8%;
+    background: var(--surface-alt);
+} */
+
+.form-description {
+    margin-bottom: 35px;
+    color: var(--text-muted);
+}
+
+.order-form {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    transition: border-color var(--transition),
+                box-shadow var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 7px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition),
+                transform var(--transition);
+}
+
+.submit-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.form-message {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--text);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .oformyty {
+        padding: 55px 5%;
+    }
+
+    .order-form {
+        padding: 22px;
+    }
+}
+
+
+
+/* ================================
+   10. BECOME A MEMBER
+================================ */
+
+.become {
+    padding: 0 0 90px;
+    max-width: 850px;
+}
+
+.become .text {
+    text-align: justify;
+}
+
+
+/* ================================
+   11. FOOTER
+================================ */
+
+.footer {
+    padding: 55px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 35px;
+    flex-wrap: wrap;
+
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+}
+
+.footer img {
+    width: 70px;
+}
+
+.footer-nav {
+    list-style: none;
+}
+
+.footer-nav li {
+    margin-bottom: 10px;
+}
+
+.footer-nav a {
+    color: var(--footer-text);
+    font-size: 0.85rem;
+}
+
+.footer-nav a:hover {
+    color: var(--gold);
+}
+
+.footer p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.footer i {
+    margin-right: 8px;
+}
+
+.footer > div:last-child {
+    font-size: 1.4rem;
+    color: var(--gold);
+    display: flex;
+    gap: 12px;
+}
+
+
+/* ================================
+   12. FOCUS / ACCESSIBILITY
+================================ */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

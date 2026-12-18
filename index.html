@@ -1,46 +1,65 @@
 <!DOCTYPE html>
 <html lang="uk">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ритуальна служба - Головна</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght@0,300..800;1,300..800&family=Tiny5:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Shantell+Sans:ital,wght@0,300..800;1,300..800&family=Tiny5:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style/header.css">
     <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="style/footer.css">
 </head>
+
 <body class="body">
     <header class="header">
         <img class="logo" id="logo" src="images/logo.png" alt="logo" style="width: 60px; height: auto;">
-        <nav class="nav">
+
+        <button class="burger" id="burger" type="button" aria-label="Відкрити меню" aria-expanded="false"
+            aria-controls="navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav" id="navigation">
             <ul class="navigation">
-                <li class="nav-item"><a href="index.html">Головна</a></li>
+                <li class="nav-item"><a href="index.html" class="active">Головна</a></li>
                 <li class="nav-item"><a href="sect.html">Потойбічні послуги</a></li>
                 <li class="nav-item"><a href="buro.html">Поховальні послуги</a></li>
                 <li class="nav-item"><a href="gala.html">Свята й події</a></li>
             </ul>
         </nav>
 
-        <button class="order-btn">Замовити послугу</button>
+        <div class="header-holder">
+            <a href="#oformyty" class="order-btn">Замовити послугу</a>
 
-        <div class="forever">
-            <span>24/7</span>
-            <i class="bi bi-arrow-counterclockwise"></i>
+            <div class="forever">
+                <span>24/7</span>
+                <i class="bi bi-arrow-counterclockwise"></i>
+            </div>
+
+
+            <button id="theme-toggle">
+                <i class="bi bi-moon-fill"></i>
+            </button>
+
+            <div class="goblin-counter">0/20</div>
         </div>
         
-
-        <button id="theme-toggle">
-            <i class="bi bi-moon-fill"></i>
-        </button>
-
-        <div class="goblin-counter">0/20</div>
     </header>
 
 
     <main class="main">
-        <section class="hero">
-            <h1 class="hero-title">Ритуальна бригада "Привиди Лося"</h1>
+
+
+        <section class="hero" id="hero">
+            <h1 class="hero-title">Ритуальна бригада <span>"Привиди Лося"</span></h1>
             <p class="text">Ваша проблема — наша турбота. Незвичайні послуги для звичайних людей</p>
             <div class="main-btns">
                 <button class="about-us-btn">Про нас</button>
@@ -51,11 +70,12 @@
         <section class="about-us" id="about-us">
             <div class="who">
                 <h2 class="title">Хто ми?</h2>
-                <p class="text">Ми - бригада "Привиди лося", заснували фірму ще в 1999 році, 1 квітня. 
-                    Спершу нашою спеціалізацією була поховальна сфера. Ми були лише купкою ентузіастів, які 
-                    не сподівались на велике охоплення чи значний прибуток. 
-                    Ми просто робили те, що нам подобається - допомагали людям, які цього потребували. На початках було 
-                    важко, однак бажання допомагати спонукало нас рухатися далі. Зрештою, ми стали великим комерційним проектом, 
+                <p class="text">Ми - бригада "Привиди лося", заснували фірму ще в 1999 році, 1 квітня.
+                    Спершу нашою спеціалізацією була поховальна сфера. Ми були лише купкою ентузіастів, які
+                    не сподівались на велике охоплення чи значний прибуток.
+                    Ми просто робили те, що нам подобається - допомагали людям, які цього потребували. На початках було
+                    важко, однак бажання допомагати спонукало нас рухатися далі. Зрештою, ми стали великим комерційним
+                    проектом,
                     який стрімко набирає популярності, чим дуже пишаємося.
                     Більше про послуги, які ми надаємо, дізнайтесь <a href="#services">тут</a>.
                     Залишити заявку на розгляд можна <a href="#oformyty">тут</a>.
@@ -64,59 +84,156 @@
 
             <div class="why">
                 <h2 class="title">Чому ми?</h2>
-                <p class="text">У першу чергу - тому, що ми єдині в своєму роді! Окрім нашої компанії "Привиди лося" не існує
-                    компаній, які надають таку солянку з різноманітних послуг водночас.
+                <p class="text">У першу чергу - тому, що ми єдині в своєму роді! Окрім нашої компанії "Привиди лося" не
+                    існує
+                    компаній, які надають таку солянку з різноманітних послуг водночас. <br>
                     <span>Досвід:</span> наша команда має спеціалістів з різних сфер <br>
-                    <span>Оперативність:</span> готові виїхати на виклик у найкоротші строки. <sup>(примітка: для екстрених ситуацій краще дзвоніть за номером телефону, який можна знайти у підвалі сайту)</sup> <br>
-                    <span>Індивідуальний підхід:</span> завжди приймаємо ваші правила, якщо такі є, і підлаштовуємось під ситуацію та клієнта
-                    <span>Конфіденційність:</span> усі ваші дані зберігаються лише у захищених базах і не передаються третім особам.
+                    <span>Оперативність:</span> готові виїхати на виклик у найкоротші строки.<span class="note-wrapper">
+                        <button type="button" class="note-trigger" aria-label="Примітка про екстрені ситуації"
+                            aria-expanded="false" aria-controls="emergency-note">*</button>
+
+                        <span class="note-popup" id="emergency-note" hidden>
+                            Для екстрених ситуацій краще телефонуйте за номером,
+                            який можна знайти в підвалі сайту.
+                        </span>
+                    </span>
+
+                    <br>
+                    <span>Індивідуальний підхід:</span> завжди приймаємо ваші правила, якщо такі є, і підлаштовуємось
+                    під ситуацію та клієнта
+                    <span>Конфіденційність:</span> усі ваші дані зберігаються лише у захищених базах і не передаються
+                    третім особам.
                 </p>
-            </div>            
+            </div>
         </section>
 
         <section class="please">
             <h2>Маєте справу, яку не хочеться вирішувати самотужки?</h2>
-            <button>Залишити заявку</button>
+            <a href="#oformyty" class="submit-btn">Залишити заявку</a>
+
+            <img src="images/feather.png" alt="Пір'їнка" class="collectible" data-item="feather" data-spawn-id="feather-in-please" style="width: 45px; height: auto;">
         </section>
-        
+
         <section class="services" id="services">
             <h2 class="title">Більше про послуги</h2>
-            <p class="text">У нас зібрані різні категорії послуг різних напрямів, і ми на цьому не зупиняємося: окрім трьох 
-                основних, з якими ви можете ознайомитися нижче, ми маємо експериментальні формати. Ми готові розглянути ваші 
-                індивідуальні пропозиції послуг. Лише залиште вашу заявку <a href="#oformyty">тут</a>! Ми вдячні за ваші ідеї та пропозиції!
+            <p class="text">У нас зібрані різні категорії послуг різних напрямів, і ми на цьому не зупиняємося: окрім
+                трьох
+                основних, з якими ви можете ознайомитися нижче, ми маємо експериментальні формати. Ми готові розглянути
+                ваші
+                індивідуальні пропозиції послуг. Лише залиште вашу заявку <a href="#oformyty">тут</a>! Ми вдячні за ваші
+                ідеї та пропозиції!
             </p>
             <div class="cards-holder">
-                <div class="card">
-                    <img class="card-img" src="" alt="">
+                <a href="sect.html" class="card">
+                    <img class="card-img" src="./images/ghost-photo.webp" alt="">
                     <h3 class="card-title">Потойбічні послуги</h3>
                     <p class="text">Ви в секті? Просто хочете гарно провести час?</p>
-                </div>
-                <div class="card">
-                    <img class="card-img" src="" alt="">
+                </a>
+                <a href="gala.html" class="card">
+                    <img class="card-img" src="./images/party-photo.webp" alt="">
                     <h3 class="card-title">Свята й події</h3>
                     <p class="text">Дитяче свято чи серйозна подія, яку хочеться розбавити?</p>
-                </div>
-                <div class="card">
-                    <img class="card-img" src="" alt="">
+                </a>
+                <a href="buro.html" class="card">
+                    <img class="card-img" src="./images/funeral-photo.webp" alt="">
                     <h3 class="card-title">Поховальні послуги</h3>
                     <p class="text">У вас хтось загинув? Ми проведемо покійника з почестями</p>
-                </div>
+                </a>
             </div>
         </section>
 
-        <section class="reviews">
+        <!-- <section class="reviews">
             <h2 class="title">Ми вдячні за ваш фідбек!</h2>
             <div class="reviews-holder"></div>
+        </section> -->
+
+
+        <section class="reviews" id="reviews">
+            <h2 class="title">Ми вдячні за ваш фідбек!</h2>
+
+            <p class="text reviews-description">
+                Нам важлива думка кожного клієнта. Ми з радістю приймаємо ваші пропозиції щодо покращень
+            </p>
+
+            <div class="reviews-holder">
+
+                <button class="review-arrow prev-review" aria-label="Попередні відгуки">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <div class="reviews-viewport">
+                    <div class="reviews-track" id="reviews-track">
+                        <!-- Відгуки завантажуються через JS -->
+                    </div>
+                </div>
+
+                <button class="review-arrow next-review" aria-label="Наступні відгуки">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+
+            </div>
         </section>
 
         <section class="oformyty" id="oformyty">
             <h2 class="title">Залишити заявку</h2>
-            <form action=""></form>
+            <p class="text form-description">
+                Заповніть форму, і наші фахівці зв'яжуться з вами найближчим часом.
+            </p>
+
+            <form class="order-form" id="order-form">
+                <div class="form-group">
+                    <label for="client-name">Ваше ім'я</label>
+                    <input type="text" id="client-name" name="name" placeholder="Як до вас звертатися?"
+                        autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="client-phone">Номер телефону</label>
+                    <input type="tel" id="client-phone" name="phone" placeholder="+380..." autocomplete="tel" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="client-email">Електронна пошта</label>
+                    <input type="email" id="client-email" name="email" placeholder="example@email.com"
+                        autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="service-category">Категорія послуг</label>
+                    <select id="service-category" name="category" required>
+                        <option value="" disabled selected>Оберіть категорію</option>
+                        <option value="funeral">Поховальні послуги</option>
+                        <option value="otherworldly">Потойбічні послуги</option>
+                        <option value="events">Свята й події</option>
+                        <option value="custom">Власний варіант</option>
+                    </select>
+                </div>
+
+                <div class="form-group conditional-field" id="details-group" hidden>
+                    <label for="service-details">Які саме послуги вас цікавлять?</label>
+                    <textarea id="service-details" name="details" rows="5"
+                        placeholder="Перерахуйте послуги, які бажаєте замовити..."></textarea>
+                </div>
+
+                <div class="form-group conditional-field" id="custom-group" hidden>
+                    <label for="custom-service">Опишіть ваш варіант</label>
+                    <textarea id="custom-service" name="custom" rows="5"
+                        placeholder="Розкажіть, що саме вам потрібно..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Надіслати заявку
+                </button>
+
+                <p class="form-message" id="form-message" aria-live="polite"></p>
+            </form>
         </section>
 
-        <section class="become">
+
+        <section class="become" style="margin-top: 60px;">
             <h2 class="title">Як стати одним/одною з нас?</h2>
-            <p class="text">Ми шукаємо терплячих і веселих робітників. Бажано мати повну вищу освіту. Телефонуйте за номером 
+            <p class="text">Ми шукаємо терплячих і веселих робітників. Бажано мати повну вищу освіту. Телефонуйте за
+                номером
                 або звертайтеся безпосередньо за адресою. Бригади на виїзд формуються залежно від потреб клієнта.
             </p>
         </section>
@@ -150,6 +267,50 @@
         </div>
     </footer>
 
-    <script type="module" src="./js/main.js"></script>
+
+    <div class="fixed">
+
+        <!-- Вікно інвентаря -->
+        <aside class="inventory" id="inventory" aria-label="Інвентар" inert>
+            <div class="inventory-header">
+                <div class="inventory-holder">
+                    <h2>Інвентар</h2>
+                    <p class="inventory-hint">
+                        Натисніть на предмет, щоб взяти його в руку
+                    </p>
+                </div>
+
+                <button class="inventory-close" id="inventory-close" type="button" aria-label="Закрити інвентар">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="inventory-items" id="inventory-items">
+                <!-- Предмети додаються через JavaScript -->
+            </div>
+        </aside>
+
+        <!-- Кнопки -->
+        <div class="fixed-buttons">
+            <a href="#hero" class="scroll-top">↑</a>
+
+            <button class="inventory-toggle" id="inventory-toggle" type="button" aria-label="Відкрити інвентар"
+                aria-expanded="false" aria-controls="inventory">
+                <i class="bi bi-backpack2-fill"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Зображення предмета біля курсора -->
+    <div class="held-item" id="held-item" aria-hidden="true" hidden>
+        <img src="" alt="">
+    </div>
+
+
+    <script src="./js/theme.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/inventory.js"></script>
 </body>
+
 </html>
