@@ -13,9 +13,7 @@ document.querySelector(".choose-btn").addEventListener("click", () => {
 });
 
 
-/* ================================
-   REVIEWS CAROUSEL
-================================ */
+// КАРУСЕЛЬ ВІДГУКІВ
 
 const track = document.getElementById("reviews-track");
 const viewport = document.querySelector(".reviews-viewport");
@@ -28,8 +26,6 @@ let currentIndex = 0;
 let visibleCount = 4;
 let isAnimating = false;
 
-
-// Визначаємо кількість карток на екрані
 function getVisibleCount() {
     return Number(
         getComputedStyle(viewport)
@@ -37,8 +33,6 @@ function getVisibleCount() {
     ) || 4;
 }
 
-
-// Створюємо картку відгуку
 function createReview(comment) {
     const card = document.createElement("article");
     card.classList.add("review-card");
@@ -69,7 +63,6 @@ function createReview(comment) {
 }
 
 
-// Переміщуємо карусель
 function moveCarousel() {
     const card = track.querySelector(".review-card");
 
@@ -86,19 +79,15 @@ function moveCarousel() {
 }
 
 
-// Створюємо карусель
 function buildCarousel() {
     visibleCount = getVisibleCount();
 
     track.innerHTML = "";
 
-    // Клонуємо останні картки на початок
     const beforeClones = comments.slice(-visibleCount);
 
-    // Клонуємо перші картки в кінець
     const afterClones = comments.slice(0, visibleCount);
 
-    // Додаємо картки перед основними
     beforeClones.forEach(comment => {
         const card = createReview(comment);
         card.classList.add("clone");
@@ -106,12 +95,10 @@ function buildCarousel() {
         track.appendChild(card);
     });
 
-    // Додаємо основні картки
     comments.forEach(comment => {
         track.appendChild(createReview(comment));
     });
 
-    // Додаємо картки після основних
     afterClones.forEach(comment => {
         const card = createReview(comment);
         card.classList.add("clone");
@@ -119,13 +106,11 @@ function buildCarousel() {
         track.appendChild(card);
     });
 
-    // Початкова позиція
     currentIndex = visibleCount;
 
     track.style.transition = "none";
     moveCarousel();
 
-    // Повертаємо анімацію після встановлення позиції
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
             track.style.transition = "";
@@ -134,7 +119,6 @@ function buildCarousel() {
 }
 
 
-// Наступний відгук
 function nextReview() {
     if (isAnimating || comments.length <= visibleCount) return;
 
@@ -145,8 +129,6 @@ function nextReview() {
     moveCarousel();
 }
 
-
-// Попередній відгук
 function prevReview() {
     if (isAnimating || comments.length <= visibleCount) return;
 
@@ -158,13 +140,11 @@ function prevReview() {
 }
 
 
-// Обробляємо завершення анімації
 track.addEventListener("transitionend", (event) => {
     if (event.target !== track || event.propertyName !== "transform") {
         return;
     }
 
-    // Якщо дійшли до клонованих карток у кінці
     if (currentIndex >= comments.length + visibleCount) {
         currentIndex = visibleCount;
 
@@ -176,7 +156,6 @@ track.addEventListener("transitionend", (event) => {
         track.style.transition = "";
     }
 
-    // Якщо дійшли до клонованих карток на початку
     if (currentIndex < visibleCount) {
         currentIndex = comments.length + visibleCount - 1;
 
@@ -192,12 +171,9 @@ track.addEventListener("transitionend", (event) => {
 });
 
 
-// Кнопки
 nextButton.addEventListener("click", nextReview);
 prevButton.addEventListener("click", prevReview);
 
-
-// Завантажуємо відгуки з JSON
 async function loadReviews() {
     try {
         const response = await fetch("./apies/coments.json");
@@ -222,8 +198,6 @@ async function loadReviews() {
     }
 }
 
-
-// Перебудовуємо карусель при зміні розміру вікна
 let resizeTimeout;
 
 window.addEventListener("resize", () => {
@@ -240,8 +214,9 @@ loadReviews();
 
 
 
-// Примітка зірочка
 
+
+// Примітка зірочка
 
 const noteTrigger = document.querySelector(".note-trigger");
 const notePopup = document.querySelector(".note-popup");
@@ -255,7 +230,6 @@ noteTrigger.addEventListener("click", (event) => {
     noteTrigger.setAttribute("aria-expanded", String(isHidden));
 });
 
-// Закриваємо хмарку при натисканні поза нею
 document.addEventListener("click", (event) => {
     if (!event.target.closest(".note-wrapper")) {
         notePopup.hidden = true;
@@ -280,11 +254,9 @@ const customInput = document.getElementById("custom-service");
 serviceCategory.addEventListener("change", () => {
     const category = serviceCategory.value;
 
-    // Ховаємо обидва поля
     detailsGroup.hidden = true;
     customGroup.hidden = true;
 
-    // Скидаємо їхню обов'язковість
     detailsInput.required = false;
     customInput.required = false;
 
@@ -335,7 +307,6 @@ const navLinks = document.querySelectorAll(".nav-item a");
 
 if (burger && navigation) {
 
-    // Відкрити / закрити меню
     burger.addEventListener("click", () => {
         const isOpen = navigation.classList.toggle("active");
 
@@ -347,7 +318,6 @@ if (burger && navigation) {
         );
     });
 
-    // Закрити меню після переходу
     navLinks.forEach((link) => {
         link.addEventListener("click", () => {
             navigation.classList.remove("active");
@@ -357,7 +327,6 @@ if (burger && navigation) {
         });
     });
 
-    // Закрити при натисканні поза меню
     document.addEventListener("click", (event) => {
         if (
             !navigation.contains(event.target) &&
@@ -370,7 +339,6 @@ if (burger && navigation) {
         }
     });
 
-    // Закрити при переході на великий екран
     window.addEventListener("resize", () => {
         if (window.innerWidth > 900) {
             navigation.classList.remove("active");

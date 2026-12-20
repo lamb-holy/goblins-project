@@ -20,7 +20,6 @@ function saveItemOrigins() {
     );
 }
 
-// Каталог усіх можливих предметів
 const itemCatalog = {
     bat: {
         id: "bat",
@@ -53,18 +52,16 @@ const itemCatalog = {
     feather: {
         id: "feather",
         name: "Пір'їнка",
-        description: "Хахахахаха!",
+        description: "Апчхи!",
         image: "images/feather.png"
     }
 };
 
-// Завантажуємо знайдені предмети
 function loadInventory() {
     const savedItems = JSON.parse(
         localStorage.getItem("goblin-inventory") || '["bat"]'
     );
 
-    // Бита завжди має бути в інвентарі
     const uniqueItems = [...new Set(["bat", ...savedItems])];
 
     return uniqueItems.filter(id => itemCatalog[id]);
@@ -73,7 +70,6 @@ function loadInventory() {
 let playerInventory = loadInventory();
 let equippedItem = null;
 
-// Зберігаємо інвентар
 function saveInventory() {
     localStorage.setItem(
         "goblin-inventory",
@@ -81,7 +77,6 @@ function saveInventory() {
     );
 }
 
-// Приховуємо вже зібрані предмети після завантаження сторінки
 function hideCollectedItems() {
     document.querySelectorAll("[data-item]").forEach((element) => {
         const itemId = element.dataset.item;
@@ -96,7 +91,6 @@ function hideCollectedItems() {
 
 hideCollectedItems();
 
-// Створюємо картку предмета
 function createInventoryItem(item) {
     return `
         <div class="inventory-item ${equippedItem === item.id ? "equipped" : ""}"
@@ -128,7 +122,6 @@ function createInventoryItem(item) {
     `;
 }
 
-// Оновлюємо відображення інвентаря
 function renderInventory() {
     inventoryItems.innerHTML = playerInventory
         .map(id => createInventoryItem(itemCatalog[id]))
@@ -137,7 +130,6 @@ function renderInventory() {
 
 inventoryItems.addEventListener("click", (event) => {
 
-    // Натискання на кошик
     const removeButton = event.target.closest(".inventory-remove");
 
     if (removeButton) {
@@ -146,7 +138,6 @@ inventoryItems.addEventListener("click", (event) => {
         return;
     }
 
-    // Натискання на картку
     const itemElement = event.target.closest(".inventory-item");
 
     if (!itemElement) return;
@@ -156,7 +147,6 @@ inventoryItems.addEventListener("click", (event) => {
     equipItem(itemId, event);
 });
 
-// Взяти предмет у руку
 function equipItem(itemId, event) {
     if (equippedItem === itemId) {
         equippedItem = null;
@@ -170,7 +160,6 @@ function equipItem(itemId, event) {
         heldItemImage.alt = item.name;
         heldItem.hidden = false;
 
-        // Початкове положення біля натиснутого предмета
         if (event) {
             moveHeldItem(event.clientX, event.clientY);
         }
@@ -179,7 +168,6 @@ function equipItem(itemId, event) {
     renderInventory();
 }
 
-// Переміщення предмета за курсором
 function moveHeldItem(x, y) {
     heldItem.style.left = `${x}px`;
     heldItem.style.top = `${y}px`;
@@ -191,7 +179,6 @@ document.addEventListener("pointermove", (event) => {
     }
 });
 
-// Додати новий предмет
 function addItem(itemId, collectible) {
     if (!itemCatalog[itemId]) {
         console.warn("Такого предмета не існує:", itemId);
@@ -202,16 +189,13 @@ function addItem(itemId, collectible) {
         return;
     }
 
-    // Запам'ятовуємо місце знахідки
     itemOrigins[itemId] = {
         page: location.pathname,
         spawnId: collectible.dataset.spawnId
     };
 
-    // Додаємо предмет
     playerInventory.push(itemId);
 
-    // Приховуємо його на сторінці
     collectible.hidden = true;
 
     saveInventory();
@@ -221,19 +205,15 @@ function addItem(itemId, collectible) {
 
 function removeItem(itemId) {
 
-    // Біту не можна викинути
     if (itemId === "bat") return;
 
-    // Перевіряємо, чи предмет є в інвентарі
     if (!playerInventory.includes(itemId)) return;
 
-    // Якщо предмет був у руці, прибираємо його
     if (equippedItem === itemId) {
         equippedItem = null;
         heldItem.hidden = true;
     }
 
-    // Знаходимо місце, де предмет був знайдений
     const origin = itemOrigins[itemId];
 
     if (origin && origin.page === location.pathname) {
@@ -246,10 +226,8 @@ function removeItem(itemId) {
         });
     }
 
-    // Видаляємо предмет з інвентаря
     playerInventory = playerInventory.filter(id => id !== itemId);
 
-    // Забуваємо його попереднє місце
     delete itemOrigins[itemId];
 
     saveInventory();
@@ -257,7 +235,6 @@ function removeItem(itemId) {
     renderInventory();
 }
 
-// Пошук і збирання предметів на сторінці
 document.addEventListener("click", (event) => {
     const collectible = event.target.closest("[data-item]");
 
@@ -270,7 +247,6 @@ document.addEventListener("click", (event) => {
     addItem(itemId, collectible);
 });
 
-// Початкове відображення
 saveInventory();
 renderInventory();
 

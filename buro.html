@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +15,7 @@
     <link rel="stylesheet" href="buro.css">
     <link rel="stylesheet" href="style/footer.css">
 </head>
+
 <body>
     <header class="header">
         <img class="logo" id="logo" src="images/logo.png" alt="logo" style="width: 60px; height: auto;">
@@ -46,7 +48,13 @@
                 <i class="bi bi-moon-fill"></i>
             </button>
 
-            <div class="goblin-counter">0/20</div>
+            <div class="goblin-counter">
+                <span id="goblins-found">0</span>/<span id="goblins-total">20</span>
+
+                <button id="reset-goblins" type="button" title="Скинути прогрес">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+            </div>
         </div>
     </header>
     <main class="main">
@@ -141,21 +149,54 @@
                     <p><span>Носії труни</span> — забезпечать урочисте транспортування</p>
                 </div>
                 <div class="person-card">
-                    <p><span>Ритуальний промовець</span> — виголосить прощальну промову навіть за відсутності родичів</p>
+                    <p><span>Ритуальний промовець</span> — виголосить прощальну промову</p>
                 </div>
                 <div class="person-card">
                     <p><span>Скорботні родичі</span> — для тих випадків, коли кількість присутніх має значення</p>
                 </div>
             </div>
             <!-- на фонах треба поставити відповідні зображення -->
-            
+
         </section>
 
 
         <section class="catalog" id="catalog">
-            <h2 class="title">Каталог наших товарів</h2>
-            <div class="catalog-container"></div>
+            <div class="catalog-header">
+                <h2>Наш каталог</h2>
+                <p>Усе необхідне для гідного прощання.</p>
+            </div>
+
+            <div class="catalog-filters">
+                <button class="filter-btn active" data-category="all">
+                    Усі товари
+                </button>
+
+                <button class="filter-btn" data-category="coffins">
+                    Труни
+                </button>
+
+                <button class="filter-btn" data-category="urns">
+                    Урни
+                </button>
+
+                <button class="filter-btn" data-category="wreaths">
+                    Вінки
+                </button>
+
+                <button class="filter-btn" data-category="flowers">
+                    Квіти
+                </button>
+
+                <button class="filter-btn" data-category="accessories">
+                    Аксесуари
+                </button>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <p class="catalog-loading">Завантажуємо товари...</p>
+            </div>
         </section>
+
 
         <section class="oformyty" id="oformyty">
             <h2 class="title">Залишити заявку</h2>
@@ -190,33 +231,39 @@
     </footer>
 
 
-    <!-- Кнопка інвентаря -->
-    <button class="inventory-toggle" id="inventory-toggle" type="button" aria-label="Відкрити інвентар"
-        aria-expanded="false" aria-controls="inventory">
-        <i class="bi bi-backpack2-fill"></i>
-    </button>
+    <div class="fixed">
 
-    <!-- Вікно інвентаря -->
-    <aside class="inventory" id="inventory" aria-label="Інвентар" hidden>
-        <div class="inventory-header">
-            <div class="inventory-holder">
-                <h2>Інвентар</h2>
-                <p class="inventory-hint">
-                    Натисніть на предмет, щоб взяти його в руку.
-                </p>
-            </div>            
+        <!-- Вікно інвентаря -->
+        <aside class="inventory" id="inventory" aria-label="Інвентар" inert>
+            <div class="inventory-header">
+                <div class="inventory-holder">
+                    <h2>Інвентар</h2>
+                    <p class="inventory-hint">
+                        Натисніть на предмет, щоб взяти його в руку
+                    </p>
+                </div>
 
-            <button class="inventory-close" id="inventory-close" type="button" aria-label="Закрити інвентар">
-                <i class="bi bi-x-lg"></i>
+                <button class="inventory-close" id="inventory-close" type="button" aria-label="Закрити інвентар">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="inventory-items" id="inventory-items">
+                <!-- Предмети додаються через JavaScript -->
+            </div>
+        </aside>
+
+        <!-- Кнопки -->
+        <div class="fixed-buttons">
+            <a href="#hero" class="scroll-top">↑</a>
+
+            <button class="inventory-toggle" id="inventory-toggle" type="button" aria-label="Відкрити інвентар"
+                aria-expanded="false" aria-controls="inventory">
+                <i class="bi bi-backpack2-fill"></i>
             </button>
         </div>
 
-        <div class="inventory-items" id="inventory-items">
-            <!-- Предмети додаються через JavaScript -->
-        </div>
-
-        
-    </aside>
+    </div>
 
     <!-- Зображення предмета біля курсора -->
     <div class="held-item" id="held-item" aria-hidden="true" hidden>
@@ -226,5 +273,9 @@
 
     <script src="./js/theme.js"></script>
     <script src="./js/main.js"></script>
+    <script src="./js/inventory.js"></script>
+    <script src="./js/goblins.js"></script>
+    <script src="js/buro.js" defer></script>
 </body>
+
 </html>

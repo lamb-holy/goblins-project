@@ -1,0 +1,65 @@
+[
+    {
+        "id": 1,
+        "name": "Труна «Останній аргумент»",
+        "category": "coffins",
+        "description": "Класична дерев'яна труна. Переконливіша за будь-які слова",
+        "price": 12500,
+        "image": "images/products/coffin-1.png",
+        "badge": "Популярне"
+    },
+    {
+        "id": 2,
+        "name": "Труна «Вічний спокій»",
+        "category": "coffins",
+        "description": "Мінімалістичний дизайн для тих, хто цінує тишу",
+        "price": 18000,
+        "image": "images/products/coffin-2.png",
+        "badge": ""
+    },
+    {
+        "id": 3,
+        "name": "Урна «Прах до праху»",
+        "category": "urns",
+        "description": "Елегантна керамічна урна. Компактне рішення для великих спогадів",
+        "price": 4200,
+        "image": "images/products/urn-1.png",
+        "badge": ""
+    },
+    {
+        "id": 4,
+        "name": "Вінок «Останнє побачення»",
+        "category": "wreaths",
+        "description": "Традиційний вінок зі штучних квітів. Не зів'яне навіть після дедлайну",
+        "price": 2500,
+        "image": "images/products/wreath-1.png",
+        "badge": "Хіт продажів"
+    },
+    {
+        "id": 5,
+        "name": "Букет «Незабудь мене»",
+        "category": "flowers",
+        "description": "Стримана квіткова композиція для прощальної церемонії",
+        "price": 950,
+        "image": "images/products/flowers-1.png",
+        "badge": ""
+    },
+    {
+        "id": 6,
+        "name": "Набір свічок «Світло в кінці»",
+        "category": "accessories",
+        "description": "Набір із чотирьох свічок. Світло, якого іноді бракує",
+        "price": 380,
+        "image": "images/products/candles-1.png",
+        "badge": "Новинка"
+    },
+    {
+        "id": 7,
+        "name": "Урна «Священний порошок»",
+        "category": "urns",
+        "description": "Краса та вишуканість навіть після смерті",
+        "price": 4200,
+        "image": "images/products/urn-1.png",
+        "badge": ""
+    }
+]

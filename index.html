@@ -49,9 +49,15 @@
                 <i class="bi bi-moon-fill"></i>
             </button>
 
-            <div class="goblin-counter">0/20</div>
+            <div class="goblin-counter">
+                <span id="goblins-found">0</span>/<span id="goblins-total">20</span>
+
+                <button id="reset-goblins" type="button" title="Скинути прогрес">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+            </div>
         </div>
-        
+
     </header>
 
 
@@ -64,6 +70,8 @@
             <div class="main-btns">
                 <button class="about-us-btn">Про нас</button>
                 <button class="choose-btn">Обрати послугу</button>
+                <img src="images/goblin.png" alt="Гоблін" class="hidden-goblin" data-goblin="goblin-1">
+
             </div>
         </section>
 
@@ -80,6 +88,7 @@
                     Більше про послуги, які ми надаємо, дізнайтесь <a href="#services">тут</a>.
                     Залишити заявку на розгляд можна <a href="#oformyty">тут</a>.
                 </p>
+                <img src="images/goblin.png" alt="Гоблін" class="hidden-goblin" data-goblin="goblin-2">
             </div>
 
             <div class="why">
@@ -111,7 +120,8 @@
             <h2>Маєте справу, яку не хочеться вирішувати самотужки?</h2>
             <a href="#oformyty" class="submit-btn">Залишити заявку</a>
 
-            <img src="images/feather.png" alt="Пір'їнка" class="collectible" data-item="feather" data-spawn-id="feather-in-please" style="width: 45px; height: auto;">
+            <img src="images/feather.png" alt="Пір'їнка" class="collectible" data-item="feather"
+                data-spawn-id="feather-in-please" style="width: 45px; height: auto;">
         </section>
 
         <section class="services" id="services">
@@ -311,6 +321,7 @@
     <script src="./js/theme.js"></script>
     <script src="./js/main.js"></script>
     <script src="./js/inventory.js"></script>
+    <script src="./js/goblins.js"></script>
 </body>
 
 </html>

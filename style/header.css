@@ -194,8 +194,51 @@ img {
     background: rgba(198, 91, 85, 0.12);
 }
 
+.hidden-goblin {
+    height: 70px;
+    position: absolute;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
 
+.hidden-goblin:hover {
+    transform: scale(1.15) rotate(5deg);
+}
 
+[hidden] {
+    display: none !important;
+}
+
+.goblin-counter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#reset-goblins {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+
+    color: var(--gold);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: color var(--transition),
+                background var(--transition);
+}
+
+#reset-goblins:hover {
+    color: var(--accent);
+    background: var(--surface-alt);
+}
 
 
 
