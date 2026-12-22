@@ -1,2 +1,576 @@
 @import url("./style/header.css");
 @import url("./style/footer.css");
+
+
+
+
+/* =========================
+   ОСНОВНІ НАЛАШТУВАННЯ
+========================= */
+
+:root {
+    --section-padding: 85px 8%;
+    --content-width: 1200px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.main {
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Montserrat", sans-serif;
+}
+
+.main section {
+    scroll-margin-top: 100px;
+}
+
+.main button,
+.main a {
+    font-family: inherit;
+}
+
+.title {
+    margin-bottom: 25px;
+    font-family: "Roboto", sans-serif;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.text {
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    position: relative;
+    min-height: 650px;
+    padding: 120px 8% 100px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    color: #E5DFCC;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(16, 28, 23, 0.96) 0%,
+            rgba(16, 28, 23, 0.82) 55%,
+            rgba(16, 28, 23, 0.4) 100%
+        ),
+        url("images/gala-hero.jpg") center / cover no-repeat;
+
+    border-bottom: 3px solid var(--gold);
+}
+
+.hero::after {
+    content: "✦";
+    position: absolute;
+    right: 10%;
+    bottom: 8%;
+
+    color: rgba(179, 154, 107, 0.3);
+    font-size: 170px;
+
+    pointer-events: none;
+}
+
+.hero-title {
+    position: relative;
+    z-index: 1;
+
+    max-width: 780px;
+    margin-bottom: 25px;
+
+    font-family: "Roboto", sans-serif;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.hero .text {
+    position: relative;
+    z-index: 1;
+
+    max-width: 700px;
+    margin-bottom: 35px;
+
+    color: #C9C7B7;
+    font-size: 17px;
+}
+
+.items-holder {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin: 0 0 35px;
+    padding: 0;
+
+    list-style: none;
+}
+
+.item a {
+    display: block;
+    padding: 10px 16px;
+
+    color: #E5DFCC;
+    background: rgba(215, 208, 186, 0.08);
+
+    border: 1px solid rgba(179, 154, 107, 0.5);
+    border-radius: 4px;
+
+    font-size: 13px;
+    text-decoration: none;
+
+    transition: var(--transition);
+}
+
+.item a:hover {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.hero > button {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 25px;
+
+    color: #E5DFCC;
+    background: var(--accent);
+
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.hero > button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-3px);
+}
+
+.hero > button i {
+    font-size: 17px;
+}
+
+
+/* =========================
+   ЗАГАЛЬНІ СТИЛІ КАТАЛОГІВ
+========================= */
+
+.animators,
+.masters,
+.parties,
+.music,
+.often {
+    padding: var(--section-padding);
+}
+
+.animators > .title,
+.masters > .title,
+.parties > .title,
+.music > .title,
+.often > .title,
+.galery > .title,
+.galery > .text {
+    max-width: var(--content-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.animators-holder,
+.masters-holder,
+.parties-holder,
+.music-holder,
+.often-holder {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+
+    max-width: var(--content-width);
+    margin: 35px auto 0;
+}
+
+
+/* =========================
+   АНІМАТОРИ
+========================= */
+
+.animators {
+    background: var(--bg);
+}
+
+.animators-holder > * {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--soft-shadow);
+
+    transition: transform var(--transition),
+                box-shadow var(--transition);
+}
+
+.animators-holder > *:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow);
+}
+
+
+/* =========================
+   ВЕДУЧІ
+========================= */
+
+.masters {
+    background: var(--surface-alt);
+}
+
+.masters-holder > * {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--soft-shadow);
+
+    transition: transform var(--transition),
+                box-shadow var(--transition);
+}
+
+.masters-holder > *:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow);
+}
+
+
+/* =========================
+   ТЕМАТИЧНІ ВЕЧІРКИ
+========================= */
+
+.parties {
+    position: relative;
+    background: var(--bg);
+}
+
+.parties-holder > * {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--soft-shadow);
+
+    transition: transform var(--transition),
+                box-shadow var(--transition);
+}
+
+.parties-holder > *:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow);
+}
+
+
+/* =========================
+   МУЗИЧНИЙ СУПРОВІД
+========================= */
+
+.music {
+    background: var(--surface-alt);
+}
+
+.music-holder > * {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--soft-shadow);
+
+    transition: transform var(--transition),
+                box-shadow var(--transition);
+}
+
+.music-holder > *:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow);
+}
+
+
+/* =========================
+   ГАЛЕРЕЯ
+========================= */
+
+.galery {
+    padding: var(--section-padding);
+    background: var(--header-bg);
+    color: #E5DFCC;
+}
+
+.galery > .title {
+    color: #E5DFCC;
+}
+
+.galery > .text {
+    margin-bottom: 35px;
+    color: #BDB9A5;
+}
+
+.galery-holder {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 230px;
+    gap: 15px;
+
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+.galery-holder img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: 6px;
+
+    transition: transform var(--transition),
+                filter var(--transition);
+}
+
+.galery-holder img:hover {
+    transform: scale(1.025);
+    filter: brightness(1.1);
+}
+
+/* Якщо галерея міститиме картки-обгортки */
+.galery-holder > * {
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+
+/* =========================
+   ПАКЕТИ ПОСЛУГ
+========================= */
+
+.often {
+    background: var(--bg);
+}
+
+.often > .text {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.often-holder > * {
+    position: relative;
+    overflow: hidden;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--soft-shadow);
+
+    transition: transform var(--transition),
+                box-shadow var(--transition);
+}
+
+.often-holder > *:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow);
+}
+
+
+/* =========================
+   УНІВЕРСАЛЬНІ СТИЛІ КАРТОК
+========================= */
+
+.animators-holder img,
+.masters-holder img,
+.parties-holder img,
+.music-holder img,
+.often-holder img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.animators-holder h3,
+.masters-holder h3,
+.parties-holder h3,
+.music-holder h3,
+.often-holder h3 {
+    margin: 20px 20px 10px;
+    color: var(--text);
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.animators-holder p,
+.masters-holder p,
+.parties-holder p,
+.music-holder p,
+.often-holder p {
+    margin: 0 20px 18px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.animators-holder .price,
+.masters-holder .price,
+.parties-holder .price,
+.music-holder .price,
+.often-holder .price {
+    color: var(--gold);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.animators-holder button,
+.masters-holder button,
+.parties-holder button,
+.music-holder button,
+.often-holder button {
+    margin: 0 20px 20px;
+    padding: 11px 17px;
+
+    color: #fff;
+    background: var(--accent);
+
+    border: none;
+    border-radius: 6px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.animators-holder button:hover,
+.masters-holder button:hover,
+.parties-holder button:hover,
+.music-holder button:hover,
+.often-holder button:hover {
+    background: var(--accent-hover);
+}
+
+
+/* =========================
+   ФОРМА ЗАМОВЛЕННЯ
+========================= */
+
+.oformyty {
+    padding: var(--section-padding);
+    background: var(--surface);
+}
+
+.oformyty > h2 {
+    max-width: 700px;
+    margin: 0 auto 35px;
+    font-size: clamp(28px, 3vw, 38px);
+    text-align: center;
+}
+
+.oformyty form {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+
+/* =========================
+   АДАПТИВНІСТЬ
+========================= */
+
+@media (max-width: 1000px) {
+    .animators-holder,
+    .masters-holder,
+    .parties-holder,
+    .music-holder,
+    .often-holder {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .galery-holder {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        min-height: 570px;
+    }
+}
+
+@media (max-width: 650px) {
+    :root {
+        --section-padding: 60px 6%;
+    }
+
+    .hero {
+        min-height: 600px;
+        padding: 100px 6% 70px;
+    }
+
+    .hero-title {
+        font-size: 38px;
+    }
+
+    .hero .text {
+        font-size: 15px;
+    }
+
+    .items-holder {
+        gap: 8px;
+    }
+
+    .item a {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .animators-holder,
+    .masters-holder,
+    .parties-holder,
+    .music-holder,
+    .often-holder,
+    .galery-holder {
+        grid-template-columns: 1fr;
+    }
+
+    .galery-holder {
+        grid-auto-rows: 240px;
+    }
+
+    .hero::after {
+        right: 5%;
+        bottom: 5%;
+        font-size: 90px;
+    }
+}

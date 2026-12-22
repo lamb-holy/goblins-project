@@ -1,2 +1,398 @@
 @import url("./style/header.css");
 @import url("./style/footer.css");
+
+
+/* =========================
+   ОСНОВНІ НАЛАШТУВАННЯ
+========================= */
+
+:root {
+    --section-padding: 90px 8%;
+    --content-width: 1200px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.main {
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Montserrat", sans-serif;
+}
+
+.main section {
+    scroll-margin-top: 100px;
+}
+
+.main button,
+.main a {
+    font-family: inherit;
+}
+
+.title {
+    margin-bottom: 18px;
+    font-family: "Roboto", sans-serif;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.text {
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    position: relative;
+    min-height: 620px;
+    padding: 130px 8% 100px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    color: #E5DFCC;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(16, 28, 23, 0.96) 0%,
+            rgba(16, 28, 23, 0.82) 55%,
+            rgba(16, 28, 23, 0.45) 100%
+        ),
+        url("images/occult-hero.jpg") center / cover no-repeat;
+
+    border-bottom: 3px solid var(--gold);
+}
+
+.hero::after {
+    content: "✧";
+    position: absolute;
+    right: 10%;
+    bottom: 10%;
+    color: rgba(179, 154, 107, 0.35);
+    font-size: 150px;
+    pointer-events: none;
+}
+
+.hero-title {
+    position: relative;
+    z-index: 1;
+
+    max-width: 750px;
+    margin-bottom: 25px;
+
+    font-family: "Roboto", sans-serif;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.hero .text {
+    position: relative;
+    z-index: 1;
+
+    max-width: 650px;
+    margin-bottom: 35px;
+
+    color: #C9C7B7;
+    font-size: 17px;
+}
+
+.items-holder {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin: 0 0 35px;
+    padding: 0;
+    list-style: none;
+}
+
+.item a {
+    display: block;
+    padding: 10px 16px;
+
+    color: #E5DFCC;
+    background: rgba(215, 208, 186, 0.08);
+
+    border: 1px solid rgba(179, 154, 107, 0.5);
+    border-radius: 4px;
+
+    font-size: 13px;
+    text-decoration: none;
+
+    transition: var(--transition);
+}
+
+.item a:hover {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.hero > button {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 25px;
+
+    color: #E5DFCC;
+    background: var(--accent);
+
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.hero > button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-3px);
+}
+
+.hero > button i {
+    font-size: 17px;
+}
+
+
+/* =========================
+   ВИКЛИК ДУХІВ
+========================= */
+
+.spirits {
+    padding: var(--section-padding);
+    background: var(--bg);
+}
+
+.spirits > .title,
+.spirits > .text {
+    max-width: var(--content-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.spirits > .text {
+    margin-bottom: 45px;
+}
+
+.spirits-holder {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+.spirit-card {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 410px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--soft-shadow);
+
+    transition: transform var(--transition),
+                box-shadow var(--transition);
+}
+
+.spirit-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--card-shadow);
+}
+
+.spirit-card img {
+    display: block;
+    width: 100%;
+    height: 220px;
+
+    object-fit: cover;
+    background: var(--surface-alt);
+}
+
+.spirit-card h3 {
+    margin: 22px 22px 10px;
+
+    color: var(--text);
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.spirit-card .text {
+    flex: 1;
+    margin: 0 22px 20px;
+    font-size: 14px;
+}
+
+.spirit-card .price {
+    margin: 0;
+    padding: 16px 22px;
+
+    color: var(--gold);
+    background: var(--surface-alt);
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   ТАЄМНІ ТОВАРИСТВА
+========================= */
+
+.sects {
+    padding: var(--section-padding);
+
+    color: #E5DFCC;
+    background: var(--surface-alt);
+}
+
+.sects > .title {
+    max-width: var(--content-width);
+    margin: 0 auto 35px;
+    color: var(--text);
+}
+
+.sects-holder {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+/* Стилі для карток, які додаватимуться пізніше */
+.sects-holder > * {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+
+/* =========================
+   ДОДАТКОВІ ПОСЛУГИ
+========================= */
+
+.addition {
+    padding: var(--section-padding);
+    background: var(--bg);
+}
+
+.addition > .title {
+    max-width: var(--content-width);
+    margin: 0 auto 35px;
+}
+
+.addition-holder {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+.addition-holder > * {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+
+
+
+/* =========================
+   АДАПТИВНІСТЬ
+========================= */
+
+@media (max-width: 1000px) {
+    .spirits-holder,
+    .sects-holder,
+    .addition-holder {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+}
+
+@media (max-width: 650px) {
+    :root {
+        --section-padding: 65px 6%;
+    }
+
+    .hero {
+        min-height: 570px;
+        padding: 100px 6% 70px;
+    }
+
+    .hero-title {
+        font-size: 38px;
+    }
+
+    .hero .text {
+        font-size: 15px;
+    }
+
+    .items-holder {
+        gap: 8px;
+    }
+
+    .item a {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .spirits-holder,
+    .sects-holder,
+    .addition-holder {
+        grid-template-columns: 1fr;
+    }
+
+    .spirit-card {
+        min-height: 0;
+    }
+
+    .spirit-card img {
+        height: 230px;
+    }
+
+    .hero::after {
+        right: 5%;
+        bottom: 5%;
+        font-size: 90px;
+    }
+}

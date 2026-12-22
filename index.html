@@ -225,6 +225,30 @@
                         placeholder="Перерахуйте послуги, які бажаєте замовити..."></textarea>
                 </div>
 
+                <!-- Вибір сутності для потойбічних послуг -->
+                <div class="form-group conditional-field" id="entity-group" hidden>
+                    <label for="entity-select">Кого бажаєте викликати?</label>
+
+                    <select id="entity-select" name="entity">
+                        <option value="" disabled selected>Оберіть сутність</option>
+                        <option value="ghost">Привид</option>
+                        <option value="demon">Демон</option>
+                        <option value="angel">Янгол</option>
+                        <option value="poltergeist">Полтергейст</option>
+                        <option value="spirit">Дух померлої людини</option>
+                        <option value="mythical">Міфічна істота</option>
+                        <option value="other">Інше</option>
+                    </select>
+                </div>
+
+                <!-- Опис власного варіанта -->
+                <div class="form-group conditional-field" id="entity-custom-group" hidden>
+                    <label for="entity-custom">Опишіть сутність, яку бажаєте викликати</label>
+
+                    <textarea id="entity-custom" name="entityCustom" rows="4"
+                        placeholder="Опишіть зовнішність, назву або інші відомі вам характеристики..."></textarea>
+                </div>
+
                 <div class="form-group conditional-field" id="custom-group" hidden>
                     <label for="custom-service">Опишіть ваш варіант</label>
                     <textarea id="custom-service" name="custom" rows="5"
@@ -236,6 +260,8 @@
                 </button>
 
                 <p class="form-message" id="form-message" aria-live="polite"></p>
+                <p class="disclaimer">Бригада не гарантує явку викликаної сутності. У разі появи невідомої істоти, яка не
+                    відповідає опису замовлення, просимо не панікувати та звернутися до нашого спеціаліста.</p>
             </form>
         </section>
 
@@ -279,8 +305,6 @@
 
 
     <div class="fixed">
-
-        <!-- Вікно інвентаря -->
         <aside class="inventory" id="inventory" aria-label="Інвентар" inert>
             <div class="inventory-header">
                 <div class="inventory-holder">
@@ -295,12 +319,9 @@
                 </button>
             </div>
 
-            <div class="inventory-items" id="inventory-items">
-                <!-- Предмети додаються через JavaScript -->
-            </div>
+            <div class="inventory-items" id="inventory-items"></div>
         </aside>
 
-        <!-- Кнопки -->
         <div class="fixed-buttons">
             <a href="#hero" class="scroll-top">↑</a>
 
@@ -312,13 +333,13 @@
 
     </div>
 
-    <!-- Зображення предмета біля курсора -->
     <div class="held-item" id="held-item" aria-hidden="true" hidden>
         <img src="" alt="">
     </div>
 
 
     <script src="./js/theme.js"></script>
+    <script src="./js/index.js"></script>
     <script src="./js/main.js"></script>
     <script src="./js/inventory.js"></script>
     <script src="./js/goblins.js"></script>

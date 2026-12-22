@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +15,7 @@
     <link rel="stylesheet" href="sect.css">
     <link rel="stylesheet" href="style/footer.css">
 </head>
+
 <body>
     <header class="header">
         <img class="logo" id="logo" src="images/logo.png" alt="logo" style="width: 60px; height: auto;">
@@ -60,14 +62,17 @@
     <main class="main">
         <section class="hero">
             <h1 class="hero-title">Не все, що померло, залишило цей світ</h1>
-            <p class="text">Від першого контакту з потойбічним до повноцінного міжвимірного заходу. Ми забезпечимо належну організацію, обладнання та персонал</p>
+            <p class="text">Від першого контакту з потойбічним до повноцінного міжвимірного заходу. Ми забезпечимо
+                належну організацію, обладнання та персонал</p>
             <ul class="items-holder">
                 <li class="item"><a href="#spirits">Виклик духів</a></li>
                 <li class="item"><a href="#sects">Для сект</a></li>
                 <li class="item"><a href="#addition">Додаткові</a></li>
                 <li class="item"><a href="#oformyty">Залишити заявку</a></li>
             </ul>
-            <button>Ознайомитись<i class="bi bi-arrow-down"></i></button>
+            <button onclick="document.getElementById('spirits').scrollIntoView({behavior: 'smooth'})">
+                Ознайомитись <i class="bi bi-arrow-down"></i>
+            </button>
             <!-- стрілочка вниз в кнопці -->
         </section>
 
@@ -107,10 +112,84 @@
         </section>
 
         <section class="oformyty" id="oformyty">
-            <h2>Залишити заявку</h2>
-            <form action=""></form>
-            <!-- додатковий пункт з уточненням конкретної сутності, яку викличуть -->
-            <p class="disclaimer">Бригада не гарантує явку викликаної сутності. У разі появи невідомої істоти, яка не відповідає опису замовлення, просимо не панікувати та звернутися до нашого спеціаліста.</p>
+            <h2 class="title">Залишити заявку</h2>
+            <p class="text form-description">
+                Заповніть форму, і наші фахівці зв'яжуться з вами найближчим часом.
+            </p>
+
+            <form class="order-form" id="order-form">
+                <div class="form-group">
+                    <label for="client-name">Ваше ім'я</label>
+                    <input type="text" id="client-name" name="name" placeholder="Як до вас звертатися?"
+                        autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="client-phone">Номер телефону</label>
+                    <input type="tel" id="client-phone" name="phone" placeholder="+380..." autocomplete="tel" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="client-email">Електронна пошта</label>
+                    <input type="email" id="client-email" name="email" placeholder="example@email.com"
+                        autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="service-category">Категорія послуг</label>
+                    <select id="service-category" name="category" required>
+                        <option value="" disabled selected>Оберіть категорію</option>
+                        <option value="funeral">Поховальні послуги</option>
+                        <option value="otherworldly">Потойбічні послуги</option>
+                        <option value="events">Свята й події</option>
+                        <option value="custom">Власний варіант</option>
+                    </select>
+                </div>
+
+                <div class="form-group conditional-field" id="details-group" hidden>
+                    <label for="service-details">Які саме послуги вас цікавлять?</label>
+                    <textarea id="service-details" name="details" rows="5"
+                        placeholder="Перерахуйте послуги, які бажаєте замовити..."></textarea>
+                </div>
+
+                <!-- Вибір сутності для потойбічних послуг -->
+                <div class="form-group conditional-field" id="entity-group" hidden>
+                    <label for="entity-select">Кого бажаєте викликати?</label>
+
+                    <select id="entity-select" name="entity">
+                        <option value="" disabled selected>Оберіть сутність</option>
+                        <option value="ghost">Привид</option>
+                        <option value="demon">Демон</option>
+                        <option value="angel">Янгол</option>
+                        <option value="poltergeist">Полтергейст</option>
+                        <option value="spirit">Дух померлої людини</option>
+                        <option value="mythical">Міфічна істота</option>
+                        <option value="other">Інше</option>
+                    </select>
+                </div>
+
+                <!-- Опис власного варіанта -->
+                <div class="form-group conditional-field" id="entity-custom-group" hidden>
+                    <label for="entity-custom">Опишіть сутність, яку бажаєте викликати</label>
+
+                    <textarea id="entity-custom" name="entityCustom" rows="4"
+                        placeholder="Опишіть зовнішність, назву або інші відомі вам характеристики..."></textarea>
+                </div>
+
+                <div class="form-group conditional-field" id="custom-group" hidden>
+                    <label for="custom-service">Опишіть ваш варіант</label>
+                    <textarea id="custom-service" name="custom" rows="5"
+                        placeholder="Розкажіть, що саме вам потрібно..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Надіслати заявку
+                </button>
+
+                <p class="form-message" id="form-message" aria-live="polite"></p>
+                <p class="disclaimer">Бригада не гарантує явку викликаної сутності. У разі появи невідомої істоти, яка не
+                    відповідає опису замовлення, просимо не панікувати та звернутися до нашого спеціаліста.</p>
+            </form>
         </section>
     </main>
 
@@ -188,4 +267,5 @@
     <script src="./js/inventory.js"></script>
     <script src="./js/goblins.js"></script>
 </body>
+
 </html>

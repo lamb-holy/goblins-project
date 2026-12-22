@@ -3,9 +3,8 @@
 
 
 
-/* ================================
-   4. HERO
-================================ */
+
+   /* HERO */
 
 .hero {
     min-height: 590px;
@@ -32,8 +31,6 @@
     color: #F5F0E8;
     border-radius: 0 0 18px 18px;
 }
-
-/* Декоративна рамка */
 
 .hero::before {
     content: "";
@@ -100,9 +97,7 @@
 }
 
 
-/* ================================
-   5. ABOUT US
-================================ */
+   /* ABOUT US */
 
 .about-us {
     display: grid;
@@ -192,9 +187,7 @@
 
 
 
-/* ================================
-   6. CALL TO ACTION
-================================ */
+   /* CALL TO ACTION */
 
 .please {
     padding: 55px 7%;
@@ -229,9 +222,7 @@
 }
 
 
-/* ================================
-   7. SERVICES
-================================ */
+   /* SERVICES */
 
 .services {
     padding-bottom: 90px;
@@ -284,9 +275,7 @@
 }
 
 
-/* ================================
-   8. REVIEWS
-================================ */
+   /* REVIEWS */
 
 .reviews {
     padding: 75px 0;
@@ -389,137 +378,8 @@
 }
 
 
-/* ================================
-   9. ORDER FORM
-================================ */
 
-.oformyty {
-    padding: 70px 8%;
-    background-color: var(--surface);
-    /* border: 1px solid var(--border); */
-    border-radius: var(--radius);
-    margin-bottom: 80px;
-}
-
-
-/* html {
-    scroll-behavior: smooth;
-} */
-
-#oformyty {
-    scroll-margin-top: 100px;
-}
-
-/* .oformyty {
-    padding: 80px 8%;
-    background: var(--surface-alt);
-} */
-
-.form-description {
-    margin-bottom: 35px;
-    color: var(--text-muted);
-}
-
-.order-form {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 35px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--card-shadow);
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-bottom: 22px;
-}
-
-.form-group label {
-    color: var(--text);
-    font-weight: 600;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 13px 15px;
-    font: inherit;
-    color: var(--text);
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    outline: none;
-    transition: border-color var(--transition),
-                box-shadow var(--transition);
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 120px;
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: var(--text-muted);
-    opacity: 0.7;
-}
-
-.submit-btn {
-    display: block;
-    width: 100%;
-    padding: 14px 20px;
-    color: #fff;
-    background: var(--accent);
-    border: none;
-    border-radius: 7px;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background var(--transition),
-                transform var(--transition);
-}
-
-.submit-btn:hover {
-    background: var(--accent-hover);
-    transform: translateY(-2px);
-}
-
-.form-message {
-    margin-top: 18px;
-    text-align: center;
-    color: var(--text);
-}
-
-[hidden] {
-    display: none !important;
-}
-
-@media (max-width: 600px) {
-    .oformyty {
-        padding: 55px 5%;
-    }
-
-    .order-form {
-        padding: 22px;
-    }
-}
-
-
-
-/* ================================
-   10. BECOME A MEMBER
-================================ */
+   /* BECOME A MEMBER */
 
 .become {
     padding: 0 0 90px;
@@ -531,9 +391,7 @@
 }
 
 
-/* ================================
-   11. FOOTER
-================================ */
+   /* FOOTER */
 
 .footer {
     padding: 55px 7%;
@@ -586,9 +444,7 @@
 }
 
 
-/* ================================
-   12. FOCUS / ACCESSIBILITY
-================================ */
+   /* FOCUS / ACCESSIBILITY */
 
 button:focus-visible,
 a:focus-visible {
