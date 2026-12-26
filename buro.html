@@ -58,17 +58,32 @@
         </div>
     </header>
     <main class="main">
-        <section class="hero">
-            <h1 class="hero-title">Поховальні послуги</h1>
-            <p class="text">Гідне поховання починається з правильного вибору</p>
-            <ul class="items-holder">
-                <li class="item"><a href="#rituals">Ритуали прощання</a></li>
-                <li class="item"><a href="#brigada">Ритуальна бригада</a></li>
-                <li class="item"><a href="#catalog">Урни та труни</a></li>
-                <li class="item"><a href="#caralog">Квіти та вінки</a></li>
-                <li class="item"><a href="#oformyty">Залишити заявку</a></li>
-            </ul>
-            <button>Ознайомитись<i class="bi bi-arrow-down"></i></button>
+        <section class="hero" id="hero">
+            <div class="hero-up">
+                <h1 class="hero-title">Поховальні послуги</h1>
+                <p class="text">Гідне поховання починається з правильного вибору</p>
+                <ul class="items-holder">
+                    <li class="item"><a href="#rituals">Ритуали прощання</a></li>
+                    <li class="item"><a href="#brigada">Ритуальна бригада</a></li>
+                    <li class="item"><a href="#catalog">Урни та труни</a></li>
+                    <li class="item"><a href="#caralog">Квіти та вінки</a></li>
+                    <li class="item"><a href="#oformyty">Залишити заявку</a></li>
+                </ul>
+            </div>
+
+            <button onclick="document.getElementById('spirits').scrollIntoView({behavior: 'smooth'})">
+                Ознайомитись <i class="bi bi-arrow-down"></i>
+            </button>
+        </section>
+
+        <section class="vibing" id="vibing">
+            <img class="shelf" src="./images/shelf.webp" alt="shelf">
+            <div class="urn-holder">
+                <img class="urn urn-black" src="./images/urn-black.png" alt="black urn">
+                <img class="urn urn-leaves" src="./images/urn-leaves.png" alt="leaves urn">
+                <img class="urn urn-red" src="./images/urn-red.png" alt="red urn">
+                <img class="urn urn-lamp" src="./images/urn-lamp.png" alt="lamp urn">
+            </div>            
         </section>
 
         <!-- <section class="categories">
@@ -274,7 +289,8 @@
                 </button>
 
                 <p class="form-message" id="form-message" aria-live="polite"></p>
-                <p class="disclaimer">Бригада не гарантує явку викликаної сутності. У разі появи невідомої істоти, яка не
+                <p class="disclaimer">Бригада не гарантує явку викликаної сутності. У разі появи невідомої істоти, яка
+                    не
                     відповідає опису замовлення, просимо не панікувати та звернутися до нашого спеціаліста.</p>
             </form>
         </section>

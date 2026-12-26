@@ -2,9 +2,7 @@
 @import url("./style/footer.css");
 
 
-/* =========================
-   ОСНОВНІ НАЛАШТУВАННЯ
-========================= */
+/* ОСНОВНІ */
 
 :root {
     --section-padding: 90px 8%;
@@ -46,19 +44,19 @@ html {
 }
 
 
-/* =========================
-   HERO
-========================= */
+
+   /* HERO */
+
 
 .hero {
     position: relative;
     min-height: 620px;
-    padding: 130px 8% 100px;
+    padding: 130px 8% 50px;
 
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
+    /* align-items: flex-start; */
+    justify-content: flex-end;
 
     color: #E5DFCC;
 
@@ -123,15 +121,15 @@ html {
 
 .item a {
     display: block;
-    padding: 10px 16px;
+    padding: 3px 15px;
 
     color: #E5DFCC;
     background: rgba(215, 208, 186, 0.08);
 
     border: 1px solid rgba(179, 154, 107, 0.5);
-    border-radius: 4px;
+    border-radius: 20px;
 
-    font-size: 13px;
+    font-size: 10px;
     text-decoration: none;
 
     transition: var(--transition);
@@ -144,14 +142,15 @@ html {
 }
 
 .hero > button {
-    position: relative;
-    z-index: 1;
+    /* position: relative;
+    z-index: 1; */
 
-    display: flex;
+    /* display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 12px; */
 
     padding: 14px 25px;
+    margin-top: 50px;
 
     color: #E5DFCC;
     background: var(--accent);
@@ -176,9 +175,7 @@ html {
 }
 
 
-/* =========================
-   ВИКЛИК ДУХІВ
-========================= */
+/* ВИКЛИК ДУХІВ */
 
 .spirits {
     padding: var(--section-padding);
@@ -264,9 +261,7 @@ html {
 }
 
 
-/* =========================
-   ТАЄМНІ ТОВАРИСТВА
-========================= */
+/* СЕКТИ */
 
 .sects {
     padding: var(--section-padding);
@@ -290,7 +285,6 @@ html {
     margin: 0 auto;
 }
 
-/* Стилі для карток, які додаватимуться пізніше */
 .sects-holder > * {
     background: var(--surface);
     color: var(--text);
@@ -300,9 +294,8 @@ html {
 }
 
 
-/* =========================
-   ДОДАТКОВІ ПОСЛУГИ
-========================= */
+
+/* ДОДАТКОВІ ПОСЛУГИ */
 
 .addition {
     padding: var(--section-padding);
@@ -333,9 +326,7 @@ html {
 
 
 
-/* =========================
-   АДАПТИВНІСТЬ
-========================= */
+/* АДАПТИВ */
 
 @media (max-width: 1000px) {
     .spirits-holder,

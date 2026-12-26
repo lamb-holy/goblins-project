@@ -151,8 +151,15 @@ orderForm.addEventListener("submit", (event) => {
 
     orderForm.reset();
 
+    detailsInput.placeholder =
+    "Перерахуйте послуги, які бажаєте замовити...";
+
     detailsGroup.hidden = true;
     customGroup.hidden = true;
     entityGroup.hidden = true;
     entityCustomGroup.hidden = true;
+});
+
+orderForm.addEventListener("input", () => {
+    formMessage.textContent = "";
 });

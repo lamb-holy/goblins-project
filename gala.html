@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="uk">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +15,7 @@
     <link rel="stylesheet" href="gala.css">
     <link rel="stylesheet" href="style/footer.css">
 </head>
+
 <body>
     <header class="header">
         <img class="logo" id="logo" src="images/logo.png" alt="logo" style="width: 60px; height: auto;">
@@ -58,19 +60,25 @@
 
 
     <main class="main">
-        <section class="hero">
-            <h1 class="hero-title">Бажаєте, щоб ваше свято стало незабутнім?</h1>
-            <p class="text">Дні народження, весілля, корпоративи та інші заходи. Наші фахівці забезпечать професійну організацію та атмосферу, яка залишиться з вами надовго</p>
-            <ul class="items-holder">
-                <li class="item"><a href="#animators">Аніматори</a></li>
-                <li class="item"><a href="#masters">Ведучі</a></li>
-                <li class="item"><a href="#parties">Тематичні вечірки</a></li>
-                <li class="item"><a href="#music">Музичний супровід</a></li>
-                <li class="item"><a href="#often">Пакети</a></li>
-                <li class="item"><a href="#galery">Галерея</a></li>
-                <li class="item"><a href="#oformyty">Залишити заявку</a></li>
-            </ul>
-            <button>Ознайомитись<i class="bi bi-arrow-down"></i></button>
+        <section class="hero" id="hero">
+            <div class="hero-up">
+                <h1 class="hero-title">Бажаєте, щоб ваше свято стало незабутнім?</h1>
+                <p class="text">Дні народження, весілля, корпоративи та інші заходи. Наші фахівці забезпечать професійну
+                    організацію та атмосферу, яка залишиться з вами надовго</p>
+                <ul class="items-holder">
+                    <li class="item"><a href="#animators">Аніматори</a></li>
+                    <li class="item"><a href="#teams">Компанії аніматорів</a></li>
+                    <li class="item"><a href="#masters">Ведучі</a></li>
+                    <li class="item"><a href="#parties">Тематичні вечірки</a></li>
+                    <!-- <li class="item"><a href="#often">Пакети</a></li> -->
+                    <li class="item"><a href="#galery">Галерея</a></li>
+                    <li class="item"><a href="#oformyty">Залишити заявку</a></li>
+                </ul>
+            </div>
+
+            <button onclick="document.getElementById('spirits').scrollIntoView({behavior: 'smooth'})">
+                Ознайомитись <i class="bi bi-arrow-down"></i>
+            </button>
         </section>
 
 
@@ -79,19 +87,20 @@
             <div class="animators-holder"></div>
         </section>
 
+        <section class="teams" id="teams">
+            <h2 class="title">...Або оберіть вже сформовану команду!</h2>
+            <div class="teams-holder"></div>
+        </section>
+
         <section class="masters" id="masters">
             <h2 class="title">Оберіть ведучого</h2>
             <div class="masters-holder"></div>
         </section>
+
         <section class="parties" id="parties">
             <h2 class="title">Оберіть варіант тематичної вечірки</h2>
             <div class="parties-holder"></div>
         </section>
-        <section class="music" id="music">
-            <h2 class="title">Оберіть музичний супровід</h2>
-            <div class="music-holder"></div>
-        </section>
-
 
         <section class="galery" id="galery">
             <h2 class="title">Наша галерея</h2>
@@ -99,11 +108,6 @@
             <div class="galery-holder"></div>
         </section>
 
-        <section class="often" id="often">
-            <h2 class="title">Готові пакети послуг</h2>
-            <p class="text">Для вашої зручності ми сформували готові пакети послуг, щоб вам не треба було обирати кожну послугу окремо!</p>
-            <div class="often-holder"></div>
-        </section>
 
         <section class="oformyty" id="oformyty">
             <h2 class="title">Залишити заявку</h2>
@@ -181,7 +185,8 @@
                 </button>
 
                 <p class="form-message" id="form-message" aria-live="polite"></p>
-                <p class="disclaimer">Бригада не гарантує явку викликаної сутності. У разі появи невідомої істоти, яка не
+                <p class="disclaimer">Бригада не гарантує явку викликаної сутності. У разі появи невідомої істоти, яка
+                    не
                     відповідає опису замовлення, просимо не панікувати та звернутися до нашого спеціаліста.</p>
             </form>
         </section>
@@ -259,7 +264,9 @@
 
     <script src="./js/theme.js"></script>
     <script src="./js/main.js"></script>
+    <script src="./js/gala.js"></script>
     <script src="./js/inventory.js"></script>
     <script src="./js/goblins.js"></script>
 </body>
+
 </html>

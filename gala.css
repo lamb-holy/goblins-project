@@ -54,13 +54,13 @@ html {
 
 .hero {
     position: relative;
-    min-height: 650px;
-    padding: 120px 8% 100px;
+    min-height: 620px;
+    padding: 130px 8% 50px;
 
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
+    /* align-items: flex-start; */
+    justify-content: flex-end;
 
     color: #E5DFCC;
 
@@ -69,22 +69,20 @@ html {
             90deg,
             rgba(16, 28, 23, 0.96) 0%,
             rgba(16, 28, 23, 0.82) 55%,
-            rgba(16, 28, 23, 0.4) 100%
+            rgba(16, 28, 23, 0.45) 100%
         ),
-        url("images/gala-hero.jpg") center / cover no-repeat;
+        url("images/result-2.webp") center / cover no-repeat;
 
     border-bottom: 3px solid var(--gold);
 }
 
 .hero::after {
-    content: "✦";
+    content: "✧";
     position: absolute;
     right: 10%;
-    bottom: 8%;
-
-    color: rgba(179, 154, 107, 0.3);
-    font-size: 170px;
-
+    bottom: 10%;
+    color: rgba(179, 154, 107, 0.35);
+    font-size: 150px;
     pointer-events: none;
 }
 
@@ -92,7 +90,7 @@ html {
     position: relative;
     z-index: 1;
 
-    max-width: 780px;
+    max-width: 750px;
     margin-bottom: 25px;
 
     font-family: "Roboto", sans-serif;
@@ -105,7 +103,7 @@ html {
     position: relative;
     z-index: 1;
 
-    max-width: 700px;
+    max-width: 650px;
     margin-bottom: 35px;
 
     color: #C9C7B7;
@@ -122,21 +120,20 @@ html {
 
     margin: 0 0 35px;
     padding: 0;
-
     list-style: none;
 }
 
 .item a {
     display: block;
-    padding: 10px 16px;
+    padding: 3px 15px;
 
     color: #E5DFCC;
     background: rgba(215, 208, 186, 0.08);
 
     border: 1px solid rgba(179, 154, 107, 0.5);
-    border-radius: 4px;
+    border-radius: 20px;
 
-    font-size: 13px;
+    font-size: 10px;
     text-decoration: none;
 
     transition: var(--transition);
@@ -149,14 +146,15 @@ html {
 }
 
 .hero > button {
-    position: relative;
-    z-index: 1;
+    /* position: relative;
+    z-index: 1; */
 
-    display: flex;
+    /* display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 12px; */
 
     padding: 14px 25px;
+    margin-top: 50px;
 
     color: #E5DFCC;
     background: var(--accent);
@@ -189,7 +187,7 @@ html {
 .masters,
 .parties,
 .music,
-.often {
+.teams {
     padding: var(--section-padding);
 }
 
@@ -197,7 +195,7 @@ html {
 .masters > .title,
 .parties > .title,
 .music > .title,
-.often > .title,
+.teams > .title,
 .galery > .title,
 .galery > .text {
     max-width: var(--content-width);
@@ -209,7 +207,7 @@ html {
 .masters-holder,
 .parties-holder,
 .music-holder,
-.often-holder {
+.teams-holder {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
@@ -224,7 +222,7 @@ html {
 ========================= */
 
 .animators {
-    background: var(--bg);
+    background: var(--surface-alt);
 }
 
 .animators-holder > * {
@@ -296,31 +294,6 @@ html {
 
 
 /* =========================
-   МУЗИЧНИЙ СУПРОВІД
-========================= */
-
-.music {
-    background: var(--surface-alt);
-}
-
-.music-holder > * {
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--soft-shadow);
-
-    transition: transform var(--transition),
-                box-shadow var(--transition);
-}
-
-.music-holder > *:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--card-shadow);
-}
-
-
-/* =========================
    ГАЛЕРЕЯ
 ========================= */
 
@@ -374,19 +347,19 @@ html {
 
 
 /* =========================
-   ПАКЕТИ ПОСЛУГ
+   ГОТОВІ КОМАНДИ АНІМАТОРІВ
 ========================= */
 
-.often {
+.teams {
     background: var(--bg);
 }
 
-.often > .text {
+.teams > .text {
     max-width: 750px;
     margin: 0 auto;
 }
 
-.often-holder > * {
+.teams-holder > * {
     position: relative;
     overflow: hidden;
 
@@ -400,7 +373,7 @@ html {
                 box-shadow var(--transition);
 }
 
-.often-holder > *:hover {
+.teams-holder > *:hover {
     transform: translateY(-6px);
     box-shadow: var(--card-shadow);
 }
@@ -410,60 +383,56 @@ html {
    УНІВЕРСАЛЬНІ СТИЛІ КАРТОК
 ========================= */
 
-.animators-holder img,
-.masters-holder img,
-.parties-holder img,
-.music-holder img,
-.often-holder img {
+.service-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--soft-shadow);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow);
+}
+
+.service-card img {
     display: block;
     width: 100%;
-    height: 220px;
+    height: 360px;
     object-fit: cover;
 }
 
-.animators-holder h3,
-.masters-holder h3,
-.parties-holder h3,
-.music-holder h3,
-.often-holder h3 {
+.service-card h3 {
     margin: 20px 20px 10px;
     color: var(--text);
     font-size: 19px;
     line-height: 1.4;
 }
 
-.animators-holder p,
-.masters-holder p,
-.parties-holder p,
-.music-holder p,
-.often-holder p {
+.service-card p {
     margin: 0 20px 18px;
     color: var(--text-muted);
     font-size: 14px;
     line-height: 1.7;
 }
 
-.animators-holder .price,
-.masters-holder .price,
-.parties-holder .price,
-.music-holder .price,
-.often-holder .price {
+.service-card .price {
     color: var(--gold);
     font-size: 17px;
     font-weight: 700;
 }
 
-.animators-holder button,
-.masters-holder button,
-.parties-holder button,
-.music-holder button,
-.often-holder button {
+.service-card button {
     margin: 0 20px 20px;
     padding: 11px 17px;
 
-    color: #fff;
+    color: white;
     background: var(--accent);
-
     border: none;
     border-radius: 6px;
 
@@ -475,12 +444,33 @@ html {
     transition: var(--transition);
 }
 
-.animators-holder button:hover,
-.masters-holder button:hover,
-.parties-holder button:hover,
-.music-holder button:hover,
-.often-holder button:hover {
+.service-card button:hover {
     background: var(--accent-hover);
+}
+
+/* Картка власної вечірки */
+
+.custom-service-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 350px;
+    padding-top: 25px;
+}
+
+.custom-service-card > i {
+    margin: 0 auto;
+    color: var(--gold);
+    font-size: 55px;
+}
+
+/* Повідомлення про помилку */
+
+.catalog-error {
+    grid-column: 1 / -1;
+    padding: 30px;
+    color: var(--text-muted);
+    text-align: center;
 }
 
 
@@ -515,7 +505,7 @@ html {
     .masters-holder,
     .parties-holder,
     .music-holder,
-    .often-holder {
+    .teams-holder {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -559,7 +549,7 @@ html {
     .masters-holder,
     .parties-holder,
     .music-holder,
-    .often-holder,
+    .teams-holder,
     .galery-holder {
         grid-template-columns: 1fr;
     }
@@ -572,5 +562,186 @@ html {
         right: 5%;
         bottom: 5%;
         font-size: 90px;
+    }
+}
+
+
+
+/* =========================
+   CAROUSEL
+========================= */
+
+.carousel-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 35px auto 0;
+    padding: 0 42px;
+}
+
+.carousel-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 25px;
+
+    width: 100%;
+    max-width: none;
+    margin: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Картки каталогів */
+
+.carousel-track .service-card {
+    flex: 0 0 calc((100% - 50px) / 3);
+    min-width: 0;
+
+    scroll-snap-align: start;
+}
+
+/* Картки галереї */
+
+.gallery-item {
+    flex: 0 0 calc((100% - 50px) / 3);
+    overflow: hidden;
+    border-radius: 6px;
+    scroll-snap-align: start;
+    background: var(--surface);
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: transform var(--transition);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-description {
+    padding: 12px 15px;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+
+/* Стрілки */
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    color: var(--text);
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    transform: translateY(-50%);
+    transition: var(--transition);
+}
+
+.carousel-prev {
+    left: 0;
+}
+
+.carousel-next {
+    right: 0;
+}
+
+.carousel-arrow:hover:not(:disabled) {
+    color: white;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.carousel-arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.carousel-arrow[hidden] {
+    display: none;
+}
+
+/* Власна вечірка */
+
+.custom-card-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 220px;
+    background: var(--surface-alt);
+
+    color: var(--gold);
+    font-size: 65px;
+}
+
+/* Повідомлення про помилки */
+
+.catalog-error {
+    width: 100%;
+    padding: 25px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+    .carousel-track .service-card,
+    .galery-holder .gallery-item {
+        flex-basis: calc((100% - 25px) / 2);
+    }
+}
+
+@media (max-width: 650px) {
+    .carousel-wrapper {
+        padding: 0 32px;
+    }
+
+    .carousel-track {
+        gap: 15px;
+    }
+
+    .carousel-track .service-card,
+    .galery-holder .gallery-item {
+        flex-basis: 100%;
+    }
+
+    .carousel-arrow {
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
     }
 }

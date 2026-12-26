@@ -38,108 +38,166 @@
 ========================= */
 
 .hero {
+    position: relative;
     min-height: 620px;
-    padding: 100px 8% !important;
+    padding: 130px 8% 50px;
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-
-    position: relative;
-    isolation: isolate;
+    /* align-items: flex-start; */
+    justify-content: flex-end;
 
     color: #E5DFCC;
+
     background:
         linear-gradient(
-            rgba(16, 28, 23, 0.76),
-            rgba(16, 28, 23, 0.88)
+            90deg,
+            rgba(16, 28, 23, 0.96) 0%,
+            rgba(16, 28, 23, 0.82) 55%,
+            rgba(16, 28, 23, 0.45) 100%
         ),
-        url("images/buro-hero.jpg") center/cover no-repeat,
-        #172820;
+        url("images/occult-hero.jpg") center / cover no-repeat;
 
-    border-bottom: 2px solid var(--gold);
+    border-bottom: 3px solid var(--gold);
 }
 
-.hero::before {
-    content: "";
+.hero::after {
+    content: "✧";
     position: absolute;
-    inset: 20px;
-    border: 1px solid rgba(179, 154, 107, 0.4);
+    right: 10%;
+    bottom: 10%;
+    color: rgba(179, 154, 107, 0.35);
+    font-size: 150px;
     pointer-events: none;
-    z-index: -1;
 }
 
 .hero-title {
-    font-family: "Montserrat", sans-serif;
-    font-size: clamp(38px, 6vw, 68px);
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 18px;
-    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+
+    max-width: 750px;
+    margin-bottom: 25px;
+
+    font-family: "Roboto", sans-serif;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 800;
+    line-height: 1.1;
 }
 
 .hero .text {
-    font-family: "Shantell Sans", sans-serif;
-    font-size: clamp(17px, 2vw, 22px);
-    color: #D7D0BA;
-    margin-bottom: 45px;
+    position: relative;
+    z-index: 1;
+
+    max-width: 650px;
+    margin-bottom: 35px;
+
+    color: #C9C7B7;
+    font-size: 17px;
 }
 
 .items-holder {
+    position: relative;
+    z-index: 1;
+
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-wrap: wrap;
     gap: 12px;
 
-    list-style: none;
+    margin: 0 0 35px;
     padding: 0;
-    margin: 0 0 40px;
+    list-style: none;
 }
 
 .item a {
     display: block;
-    padding: 11px 17px;
+    padding: 3px 15px;
 
     color: #E5DFCC;
-    text-decoration: none;
-    font-size: 14px;
+    background: rgba(215, 208, 186, 0.08);
 
-    border: 1px solid rgba(179, 154, 107, 0.55);
-    background: rgba(23, 40, 32, 0.55);
-    border-radius: 4px;
+    border: 1px solid rgba(179, 154, 107, 0.5);
+    border-radius: 20px;
+
+    font-size: 10px;
+    text-decoration: none;
+
+    transition: var(--transition);
 }
 
 .item a:hover {
     color: #fff;
-    background: var(--gold);
-    border-color: var(--gold);
-    transform: translateY(-3px);
+    background: var(--accent);
+    border-color: var(--accent);
 }
 
 .hero > button {
-    display: flex;
+    /* position: relative;
+    z-index: 1; */
+
+    /* display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 12px; */
 
-    padding: 14px 28px;
+    padding: 14px 25px;
+    margin-top: 50px;
 
-    color: #172820;
-    background: #D7D0BA;
-    border: 1px solid #D7D0BA;
-    border-radius: 4px;
+    color: #E5DFCC;
+    background: var(--accent);
 
-    font-family: "Montserrat", sans-serif;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+
+    transition: var(--transition);
 }
 
 .hero > button:hover {
-    color: #E5DFCC;
-    background: transparent;
+    background: var(--accent-hover);
+    transform: translateY(-3px);
 }
+
+.hero > button i {
+    font-size: 17px;
+}
+
+
+/* URNAS!!!!! */
+.vibing {
+    position: relative;
+    max-height: 300px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    background-color: #C9C7B7;
+}
+
+.shelf {
+    display: block;
+    width: 540px;
+}
+
+.urn-holder {
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.49);
+    position: absolute;
+    top: 0;
+    left: 220px;
+}
+
+.urn {
+    height: 150px;
+    width: auto;
+    margin-left: -60px;
+}
+
+
+
+
 
 
 /* =========================

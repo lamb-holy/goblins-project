@@ -35,6 +35,10 @@
     --card-shadow: 0 8px 25px rgba(23, 40, 32, 0.12);
     --soft-shadow: 0 4px 15px rgba(23, 40, 32, 0.08);
 
+    /* hero shadow */
+    --first-shadow: #4a384c8b;
+    --second-shadow: rgba(53, 50, 34, 0.65);
+
     /* Інше */
     --radius: 12px;
     --transition: 0.3s ease;
@@ -71,6 +75,10 @@
     /* Тіні */
     --card-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
     --soft-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+
+    /* hero shadow */
+    --first-shadow: rgba(25, 22, 23, 0.94);
+    --second-shadow: rgba(25, 22, 23, 0.65);
 }
 
 
@@ -213,6 +221,14 @@ img {
     display: flex;
     align-items: center;
     gap: 8px;
+
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 5px 15px;
+    border: 1px solid var(--gold);
+    border-radius: 50px;
 }
 
 #reset-goblins {
@@ -399,6 +415,7 @@ img {
     align-items: stretch;
 
     color: var(--header-text);
+    font-family: "Tiny5", sans-serif;
     background: var(--header-bg);
     border: 1px solid var(--gold);
     border-radius: 12px;
@@ -645,7 +662,7 @@ img {
         right: 12px;
         bottom: 82px;
         width: min(350px, calc(100vw - 24px));
-        max-height: 65vh;
+        height: 30px;
     }
 
     .inventory-toggle {
@@ -677,7 +694,7 @@ img {
     }
 
     .fixed-buttons {
-        min-height: 52px;
+        max-height: 52px;
     }
 
     .inventory-toggle {
@@ -848,7 +865,7 @@ img {
 }
 
 
-.goblin-counter {
+/* .goblin-counter {
     font-size: 0.8rem;
     color: var(--gold);
     font-weight: 700;
@@ -856,7 +873,7 @@ img {
     padding: 5px 15px;
     border: 1px solid var(--gold);
     border-radius: 50px;
-}
+} */
 
 
 
@@ -948,12 +965,19 @@ img {
         padding: 10px;
     }
 
-    /* Додаткові елементи хедера */
-    .order-btn {
+    .forever {
         display: none;
     }
 
-    .forever {
+    .goblin-counter {
+        font-size: 0.6rem;
+        padding: 3px 5px;
+        border-radius: 50px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .order-btn {
         display: none;
     }
 }

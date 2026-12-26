@@ -239,59 +239,59 @@ document.addEventListener("click", (event) => {
 
 
 
-// Форма
+// // Форма
 
-const serviceCategory = document.getElementById("service-category");
+// const serviceCategory = document.getElementById("service-category");
 
-const detailsGroup = document.getElementById("details-group");
-const customGroup = document.getElementById("custom-group");
+// const detailsGroup = document.getElementById("details-group");
+// const customGroup = document.getElementById("custom-group");
 
-const detailsInput = document.getElementById("service-details");
-const customInput = document.getElementById("custom-service");
+// const detailsInput = document.getElementById("service-details");
+// const customInput = document.getElementById("custom-service");
 
-serviceCategory.addEventListener("change", () => {
-    const category = serviceCategory.value;
+// serviceCategory.addEventListener("change", () => {
+//     const category = serviceCategory.value;
 
-    detailsGroup.hidden = true;
-    customGroup.hidden = true;
+//     detailsGroup.hidden = true;
+//     customGroup.hidden = true;
 
-    detailsInput.required = false;
-    customInput.required = false;
+//     detailsInput.required = false;
+//     customInput.required = false;
 
-    if (category === "custom") {
-        customGroup.hidden = false;
-        customInput.required = true;
-    } else if (category !== "") {
-        detailsGroup.hidden = false;
-        detailsInput.required = true;
-    }
-});
+//     if (category === "custom") {
+//         customGroup.hidden = false;
+//         customInput.required = true;
+//     } else if (category !== "") {
+//         detailsGroup.hidden = false;
+//         detailsInput.required = true;
+//     }
+// });
 
 
 
-const orderForm = document.getElementById("order-form");
-const formMessage = document.getElementById("form-message");
+// const orderForm = document.getElementById("order-form");
+// const formMessage = document.getElementById("form-message");
 
-orderForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+// orderForm.addEventListener("submit", (event) => {
+//     event.preventDefault();
 
-    const formData = new FormData(orderForm);
+//     const formData = new FormData(orderForm);
 
-    const order = {
-        name: formData.get("name"),
-        phone: formData.get("phone"),
-        email: formData.get("email"),
-        category: formData.get("category"),
-        details: formData.get("details") || formData.get("custom")
-    };
+//     const order = {
+//         name: formData.get("name"),
+//         phone: formData.get("phone"),
+//         email: formData.get("email"),
+//         category: formData.get("category"),
+//         details: formData.get("details") || formData.get("custom")
+//     };
 
-    console.log("Нова заявка:", order);
+//     console.log("Нова заявка:", order);
 
-    formMessage.textContent =
-        "Дякуємо! Вашу заявку підготовлено.";
+//     formMessage.textContent =
+//         "Дякуємо! Вашу заявку підготовлено.";
 
-    orderForm.reset();
+//     orderForm.reset();
 
-    detailsGroup.hidden = true;
-    customGroup.hidden = true;
-});
+//     detailsGroup.hidden = true;
+//     customGroup.hidden = true;
+// });

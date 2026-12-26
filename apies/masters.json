@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "Кролик",
+    "description": "Дуже відповідальний. Бачите, як працює?",
+    "price": "від 1800 грн",
+    "image": "images/veduchyi-1.webp"
+  },
+  {
+    "id": 2,
+    "name": "Лисичка",
+    "description": "Дуже відповідальна. Бачите, як працює?",
+    "price": "від 1800 грн",
+    "image": "images/veduchyi-2.webp"
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "name": "Морозивник",
+    "description": "Завжди має при собі морозиво. Воно, до речі, не тане",
+    "price": "1880 грн",
+    "image": "images/animator-1.webp"
+  },
+  {
+    "id": 2,
+    "name": "Грінч",
+    "description": "Той, хто забере у вас Різдво, якщо ви не хочете його святкувати",
+    "price": "1200 грн",
+    "image": "images/animator-2.webp"
+  },
+  {
+    "id": 3,
+    "name": "Котик",
+    "description": "Білий, але не пухнастий",
+    "price": "від 1500 грн",
+    "image": "images/animator-3.webp"
+  },
+  {
+    "id": 4,
+    "name": "Біляшик",
+    "description": "Біленький креативний тіктокер, завжди має ідеї для тіктоків",
+    "price": "2000 грн",
+    "image": "images/animator-4.webp"
+  },
+  {
+    "id": 5,
+    "name": "Напарники",
+    "description": "Ми з Тамарою ходимо парою. По одному замовляти не можна",
+    "price": "3500 грн",
+    "image": "images/animator-5.webp"
+  },
+  {
+    "id": 6,
+    "name": "Чорний гість",
+    "description": "Він мовчить, бо рот смолою напханий",
+    "price": "1501 грн",
+    "image": "images/animator-6.webp"
+  },
+  {
+    "id": 7,
+    "name": "Дружок",
+    "description": "Може випити з вами, а ще - випити і випити",
+    "price": "від 19999 грн",
+    "image": "images/friendik-bottle.webp"
+  },
+  {
+    "id": 8,
+    "name": "Вампір справжній",
+    "description": "Краще не викликайте",
+    "price": "500 грн",
+    "image": "images/animator-8.webp"
+  },
+  {
+    "id": 9,
+    "name": "Devil",
+    "description": "Там ще підписано",
+    "price": "1500 грн",
+    "image": "images/animator-9.webp"
+  },
+  {
+    "id": 10,
+    "name": "Висотка",
+    "description": "Висока гостя, яка знає багато про ваших гостей",
+    "price": "1550 грн",
+    "image": "images/animator-10.webp"
+  },
+  {
+    "id": 11,
+    "name": "Санта Панкус",
+    "description": "Підшарює за все молодіжне, не зважаючи на вік",
+    "price": "від 2200 грн",
+    "image": "images/animator-11.webp"
+  },
+  {
+    "id": 12,
+    "name": "Буба",
+    "description": "Буба",
+    "price": "Буба",
+    "image": "images/buba.webp"
+  },
+  {
+    "id": 13,
+    "name": "Заяча клоунада",
+    "description": "Втік прямісінько із капелюшка ілюзіоніста",
+    "price": "1500 грн",
+    "image": "images/animator-13.webp"
+  },
+  {
+    "id": 14,
+    "name": "Білий кролик",
+    "description": "Він дуже ранимий, спілкуйтеся з ним акуратно",
+    "price": "2512 грн",
+    "image": "images/animator-14.webp"
+  },
+  {
+    "id": 15,
+    "name": "Рожевий котик",
+    "description": "Прив'язується до господаря. Ходитиме за вами хвостиком",
+    "price": "від 1990 грн",
+    "image": "images/animator-15.webp"
+  },
+  {
+    "id": 16,
+    "name": "Друг",
+    "description": "Пухнастий синій велетень. Друзі не кусаються, тому спершу подружіться",
+    "price": "від 1500 грн",
+    "image": "images/animator-16.webp"
+  },
+  {
+    "id": 17,
+    "name": "Двоє друзів",
+    "description": "Усі троє йдуть в комплекті",
+    "price": "від 4503 грн",
+    "image": "images/animator-12.webp"
+  },
+  {
+    "id": 18,
+    "name": "Кульбабка",
+    "description": "Любить жовтий колір. Подаруйте йому квіточку",
+    "price": "до 199192 грн",
+    "image": "images/animator-7.webp"
+  }
+]
