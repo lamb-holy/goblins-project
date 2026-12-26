@@ -166,33 +166,95 @@
 
 /* URNAS!!!!! */
 .vibing {
-    position: relative;
-    max-height: 300px;
+    height: 500px;
     width: 100%;
     display: flex;
     justify-content: flex-start;
-    align-items: flex-start;
-    background-color: #C9C7B7;
+    align-items: flex-end;
+    margin-top: 100px;
 }
 
-.shelf {
+/* .shelf {
     display: block;
     width: 540px;
-}
+    margin-bottom: -130px;
+} */
 
 .urn-holder {
+    background: url("./images/shelf.webp") center / contain no-repeat;
     height: 100%;
-    width: 100%;
-    background-color: rgba(0, 0, 0, 0.49);
-    position: absolute;
+    width: 70%;
+    position: relative;
     top: 0;
-    left: 220px;
+    left: 0;
 }
 
 .urn {
     height: 150px;
     width: auto;
     margin-left: -60px;
+    position: absolute;
+    top: 30px;
+    left: 200px;
+}
+
+.urn-black {
+    left: 150px;
+    z-index: 1;
+}
+
+.urn-red {
+    left: 250px;
+    z-index: 2;
+}
+
+.urn-leaves {
+    top: 38px;
+    left: 320px;
+    z-index: 3;
+}  
+
+.urn-lamp {
+    top: 50px;
+    left: 420px;
+    z-index: 4;
+    cursor: grab;
+}
+
+.urn-lamp:active {
+    cursor: grabbing;
+}
+
+/* Джин */
+.genie {
+    position: absolute;
+    width: auto;
+    height: 250px;
+
+    /* Початкове розташування над лампою */
+    left: 360px;
+    bottom: 230px;
+
+    z-index: 5;
+    pointer-events: none;
+
+    animation: genie-appear 0.8s ease-out;
+}
+
+.genie[hidden] {
+    display: none;
+}
+
+@keyframes genie-appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 

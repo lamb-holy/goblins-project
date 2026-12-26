@@ -72,10 +72,18 @@
                     <li class="item"><a href="#oformyty">Залишити заявку</a></li>
                 </ul>
             </div>
-            
-            <button onclick="document.getElementById('spirits').scrollIntoView({behavior: 'smooth'})">
-                Ознайомитись <i class="bi bi-arrow-down"></i>
-            </button>
+
+            <div class="hero-bird">
+                <button class="hero-scroll" type="button">
+                    <img class="crow" src="./images/bird1.png" alt="Пташка">
+                    <img class="crow-gif" src="./images/bird-gif.gif" alt="" hidden>
+
+                    Ознайомитись <i class="bi bi-arrow-down"></i>
+                </button>
+
+                <img src="./images/feather.png" alt="Пір'їнка" class="collectible feather-drop"
+                    data-requires-spawn="true" data-item="feather" data-spawn-id="feather-in-please" hidden>
+            </div>
         </section>
 
         <section class="spirits" id="spirits">
@@ -154,7 +162,6 @@
                         placeholder="Перерахуйте послуги, які бажаєте замовити..."></textarea>
                 </div>
 
-                <!-- Вибір сутності для потойбічних послуг -->
                 <div class="form-group conditional-field" id="entity-group" hidden>
                     <label for="entity-select">Кого бажаєте викликати?</label>
 
@@ -170,7 +177,6 @@
                     </select>
                 </div>
 
-                <!-- Опис власного варіанта -->
                 <div class="form-group conditional-field" id="entity-custom-group" hidden>
                     <label for="entity-custom">Опишіть сутність, яку бажаєте викликати</label>
 
@@ -189,7 +195,8 @@
                 </button>
 
                 <p class="form-message" id="form-message" aria-live="polite"></p>
-                <p class="disclaimer">Бригада не гарантує явку викликаної сутності. У разі появи невідомої істоти, яка не
+                <p class="disclaimer">Бригада не гарантує явку викликаної сутності. У разі появи невідомої істоти, яка
+                    не
                     відповідає опису замовлення, просимо не панікувати та звернутися до нашого спеціаліста.</p>
             </form>
         </section>
@@ -225,8 +232,6 @@
 
 
     <div class="fixed">
-
-        <!-- Вікно інвентаря -->
         <aside class="inventory" id="inventory" aria-label="Інвентар" inert>
             <div class="inventory-header">
                 <div class="inventory-holder">
@@ -241,12 +246,9 @@
                 </button>
             </div>
 
-            <div class="inventory-items" id="inventory-items">
-                <!-- Предмети додаються через JavaScript -->
-            </div>
+            <div class="inventory-items" id="inventory-items"></div>
         </aside>
 
-        <!-- Кнопки -->
         <div class="fixed-buttons">
             <a href="#hero" class="scroll-top">↑</a>
 
@@ -258,7 +260,6 @@
 
     </div>
 
-    <!-- Зображення предмета біля курсора -->
     <div class="held-item" id="held-item" aria-hidden="true" hidden>
         <img src="" alt="">
     </div>
@@ -268,6 +269,7 @@
     <script src="./js/main.js"></script>
     <script src="./js/inventory.js"></script>
     <script src="./js/goblins.js"></script>
+    <script src="./js/bird.js"></script>
 </body>
 
 </html>
