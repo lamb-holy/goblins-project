@@ -2,9 +2,7 @@
 @import url("./style/footer.css"); */
 
 
-/* =========================
-   GENERAL
-========================= */
+/* GENERAL */
 
 .main {
     overflow: hidden;
@@ -33,9 +31,7 @@
 }
 
 
-/* =========================
-   HERO
-========================= */
+/* HERO */
 
 .hero {
     position: relative;
@@ -230,8 +226,6 @@
     position: absolute;
     width: auto;
     height: 250px;
-
-    /* Початкове розташування над лампою */
     left: 360px;
     bottom: 230px;
 
@@ -262,9 +256,7 @@
 
 
 
-/* =========================
-   RITUALS
-========================= */
+/* RITUALS */
 
 .rituals {
     background: var(--bg);
@@ -332,9 +324,7 @@
 }
 
 
-/* =========================
-   BRIGADA
-========================= */
+/* BRIGADA */
 
 .brigada {
     background:
@@ -381,7 +371,6 @@
     transition: var(--transition);
 }
 
-/* Тут згодом можна додати фонові фотографії */
 
 .person-card:nth-child(1) {
     background-image:
@@ -467,9 +456,7 @@
 }
 
 
-/* =========================
-   RESPONSIVE
-========================= */
+/*  АДАПТИВ */
 
 @media (max-width: 1100px) {
     .rituals-holder {
@@ -566,16 +553,12 @@
     border-color: var(--accent);
 }
 
-/* Сітка товарів */
-
 .products-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: repeat(3, 1fr);
     gap: 20px;        
 }
-
-/* Картка */
 
 .product-card {
     position: relative;
@@ -624,8 +607,6 @@
 
     font-size: 12px;
 }
-
-/* Інформація */
 
 .product-info {
     padding: 18px;

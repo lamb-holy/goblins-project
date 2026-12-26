@@ -4,9 +4,7 @@
 
 
 
-/* =========================
-   ОСНОВНІ НАЛАШТУВАННЯ
-========================= */
+/* ОСНОВНЕ */
 
 :root {
     --section-padding: 85px 8%;
@@ -48,9 +46,7 @@ html {
 }
 
 
-/* =========================
-   HERO
-========================= */
+/* HERO */
 
 .hero {
     position: relative;
@@ -179,9 +175,7 @@ html {
 }
 
 
-/* =========================
-   ЗАГАЛЬНІ СТИЛІ КАТАЛОГІВ
-========================= */
+/* ЗАГАЛЬНІ СТИЛІ КАТАЛОГІВ */
 
 .animators,
 .masters,
@@ -217,9 +211,7 @@ html {
 }
 
 
-/* =========================
-   АНІМАТОРИ
-========================= */
+/* АНІМАТОРИ */
 
 .animators {
     background: var(--surface-alt);
@@ -242,9 +234,7 @@ html {
 }
 
 
-/* =========================
-   ВЕДУЧІ
-========================= */
+/* ВЕДУЧІ */
 
 .masters {
     background: var(--surface-alt);
@@ -267,9 +257,7 @@ html {
 }
 
 
-/* =========================
-   ТЕМАТИЧНІ ВЕЧІРКИ
-========================= */
+/* ТЕМАТИЧНІ ДОГОВОРИ */
 
 .parties {
     position: relative;
@@ -293,9 +281,7 @@ html {
 }
 
 
-/* =========================
-   ГАЛЕРЕЯ
-========================= */
+/* ГАЛЕРЕЯ */
 
 .galery {
     padding: var(--section-padding);
@@ -338,17 +324,13 @@ html {
     transform: scale(1.025);
     filter: brightness(1.1);
 }
-
-/* Якщо галерея міститиме картки-обгортки */
 .galery-holder > * {
     overflow: hidden;
     border-radius: 6px;
 }
 
 
-/* =========================
-   ГОТОВІ КОМАНДИ АНІМАТОРІВ
-========================= */
+/* ГОТОВІ КОМАНДИ АНІМАТОРІВ */
 
 .teams {
     background: var(--bg);
@@ -379,9 +361,7 @@ html {
 }
 
 
-/* =========================
-   УНІВЕРСАЛЬНІ СТИЛІ КАРТОК
-========================= */
+/* СТИЛІ КАРТОК */
 
 .service-card {
     overflow: hidden;
@@ -448,8 +428,6 @@ html {
     background: var(--accent-hover);
 }
 
-/* Картка власної вечірки */
-
 .custom-service-card {
     display: flex;
     flex-direction: column;
@@ -464,8 +442,6 @@ html {
     font-size: 55px;
 }
 
-/* Повідомлення про помилку */
-
 .catalog-error {
     grid-column: 1 / -1;
     padding: 30px;
@@ -474,9 +450,7 @@ html {
 }
 
 
-/* =========================
-   ФОРМА ЗАМОВЛЕННЯ
-========================= */
+/* ФОРМА */
 
 .oformyty {
     padding: var(--section-padding);
@@ -496,9 +470,7 @@ html {
 }
 
 
-/* =========================
-   АДАПТИВНІСТЬ
-========================= */
+/* АДАПТИВ */
 
 @media (max-width: 1000px) {
     .animators-holder,
@@ -567,9 +539,7 @@ html {
 
 
 
-/* =========================
-   CAROUSEL
-========================= */
+/* КАРУСЕЛЬ */
 
 .carousel-wrapper {
     position: relative;
@@ -600,16 +570,12 @@ html {
     display: none;
 }
 
-/* Картки каталогів */
-
 .carousel-track .service-card {
     flex: 0 0 calc((100% - 50px) / 3);
     min-width: 0;
 
     scroll-snap-align: start;
 }
-
-/* Картки галереї */
 
 .gallery-item {
     flex: 0 0 calc((100% - 50px) / 3);
@@ -639,8 +605,6 @@ html {
     line-height: 1.5;
 }
 
-
-/* Стрілки */
 
 .carousel-arrow {
     position: absolute;
@@ -690,8 +654,6 @@ html {
     display: none;
 }
 
-/* Власна вечірка */
-
 .custom-card-icon {
     display: flex;
     justify-content: center;
@@ -704,8 +666,6 @@ html {
     font-size: 65px;
 }
 
-/* Повідомлення про помилки */
-
 .catalog-error {
     width: 100%;
     padding: 25px;
@@ -714,9 +674,7 @@ html {
 }
 
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* АДАПТИВ */
 
 @media (max-width: 1000px) {
     .carousel-track .service-card,
