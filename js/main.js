@@ -66,24 +66,19 @@ const customInput = document.getElementById("custom-service");
 const entitySelect = document.getElementById("entity-select");
 const entityCustomInput = document.getElementById("entity-custom");
 
-
-// Показ потрібних полів залежно від категорії
 serviceCategory.addEventListener("change", () => {
     const category = serviceCategory.value;
 
-    // Приховуємо всі умовні блоки
     detailsGroup.hidden = true;
     customGroup.hidden = true;
     entityGroup.hidden = true;
     entityCustomGroup.hidden = true;
 
-    // Скидаємо required
     detailsInput.required = false;
     customInput.required = false;
     entitySelect.required = false;
     entityCustomInput.required = false;
 
-    // Потойбічні послуги
     if (category === "otherworldly") {
         detailsGroup.hidden = false;
         entityGroup.hidden = false;
@@ -92,25 +87,21 @@ serviceCategory.addEventListener("change", () => {
         entitySelect.required = true;
     }
 
-    // Власна категорія
     else if (category === "custom") {
         customGroup.hidden = false;
         customInput.required = true;
     }
 
-    // Поховальні послуги або свята
     else if (category !== "") {
         detailsGroup.hidden = false;
         detailsInput.required = true;
     }
 
-    // Скидаємо попередній вибір сутності
     entitySelect.value = "";
     entityCustomInput.value = "";
 });
 
 
-// Обробка вибору сутності
 entitySelect.addEventListener("change", () => {
     const entity = entitySelect.value;
 
@@ -125,7 +116,6 @@ entitySelect.addEventListener("change", () => {
 });
 
 
-// Обробка форми
 const orderForm = document.getElementById("order-form");
 const formMessage = document.getElementById("form-message");
 

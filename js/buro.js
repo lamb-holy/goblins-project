@@ -4,7 +4,6 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 let products = [];
 let currentCategory = "all";
 
-// Завантаження каталогу
 async function loadProducts() {
     try {
         const response = await fetch("apies/catalog.json");
@@ -28,7 +27,6 @@ async function loadProducts() {
     }
 }
 
-// Створення картки товару
 function createProductCard(product) {
     return `
         <article class="product-card">
@@ -63,7 +61,6 @@ function createProductCard(product) {
     `;
 }
 
-// Відображення товарів
 function renderProducts(items) {
     if (items.length === 0) {
         productsGrid.innerHTML = `
@@ -79,7 +76,6 @@ function renderProducts(items) {
         .join("");
 }
 
-// Фільтрація
 function filterProducts(category) {
     currentCategory = category;
 
@@ -90,7 +86,6 @@ function filterProducts(category) {
     renderProducts(filteredProducts);
 }
 
-// Обробка кнопок фільтра
 filterButtons.forEach(button => {
     button.addEventListener("click", () => {
         filterButtons.forEach(btn => {
@@ -103,5 +98,4 @@ filterButtons.forEach(button => {
     });
 });
 
-// Запуск
 loadProducts();

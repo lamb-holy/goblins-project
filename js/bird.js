@@ -6,21 +6,15 @@ const feather = document.querySelector(".feather-drop");
 let birdActivated = false;
 
 heroScroll.addEventListener("click", (event) => {
-    // Якщо натиснули на пташку
     if (event.target.closest(".crow")) {
         event.preventDefault();
 
         if (birdActivated) return;
 
         birdActivated = true;
-
-        // Ховаємо звичайне зображення
         crow.hidden = true;
-
-        // Показуємо GIF
         crowGif.hidden = false;
 
-        // Після завершення анімації показуємо пір'їнку
         setTimeout(() => {
             crowGif.hidden = true;
 
@@ -31,7 +25,6 @@ heroScroll.addEventListener("click", (event) => {
         return;
     }
 
-    // Звичайний клік по кнопці прокручує сторінку
     document.getElementById("spirits").scrollIntoView({
         behavior: "smooth"
     });

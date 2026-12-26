@@ -1,8 +1,3 @@
-
-/* =========================
-   НАЛАШТУВАННЯ КАТАЛОГІВ
-========================= */
-
 const catalogs = [
     {
         url: "apies/animators.json",
@@ -23,12 +18,9 @@ const catalogs = [
 ];
 
 
-// =========================
-// ЕКРАНУВАННЯ HTML
-// =========================
 
-// Захищаємо HTML-розмітку від випадкового
-// потрапляння спеціальних символів із JSON.
+
+
 
 function escapeHTML(value = "") {
     return String(value).replace(/[&<>"']/g, char => {
@@ -45,9 +37,8 @@ function escapeHTML(value = "") {
 }
 
 
-// =========================
-// СТВОРЕННЯ КАРТКИ
-// =========================
+
+
 
 function createServiceCard(item) {
     const image = item.image
@@ -86,24 +77,20 @@ function createServiceCard(item) {
 }
 
 
-// =========================
-// СТВОРЕННЯ КАРУСЕЛІ
-// =========================
+
+
+
 
 function createCarousel(holder) {
-    // Створюємо зовнішню обгортку
     const wrapper = document.createElement("div");
     wrapper.classList.add("carousel-wrapper");
 
-    // Вставляємо обгортку перед контейнером карток
     holder.parentNode.insertBefore(wrapper, holder);
 
-    // Переміщуємо контейнер всередину обгортки
     wrapper.appendChild(holder);
 
     holder.classList.add("carousel-track");
 
-    // Додаємо стрілки
     wrapper.insertAdjacentHTML("afterbegin", `
         <button class="carousel-arrow carousel-prev"
                 type="button"
@@ -123,7 +110,6 @@ function createCarousel(holder) {
     const prevButton = wrapper.querySelector(".carousel-prev");
     const nextButton = wrapper.querySelector(".carousel-next");
 
-    // Визначаємо відстань прокручування
     function getScrollDistance() {
         const card = holder.firstElementChild;
 
@@ -134,7 +120,6 @@ function createCarousel(holder) {
         return card.getBoundingClientRect().width + gap;
     }
 
-    // Перемикання
     prevButton.addEventListener("click", () => {
         holder.scrollBy({
             left: -getScrollDistance(),
@@ -149,14 +134,12 @@ function createCarousel(holder) {
         });
     });
 
-    // Показуємо або приховуємо стрілки залежно від позиції
     function updateArrows() {
         const maxScroll = holder.scrollWidth - holder.clientWidth;
 
         prevButton.disabled = holder.scrollLeft <= 2;
         nextButton.disabled = holder.scrollLeft >= maxScroll - 2;
 
-        // Якщо всі картки поміщаються, стрілки не потрібні
         const hasOverflow = maxScroll > 2;
 
         prevButton.hidden = !hasOverflow;
@@ -167,14 +150,16 @@ function createCarousel(holder) {
 
     window.addEventListener("resize", updateArrows);
 
-    // Чекаємо, поки картки будуть додані
     requestAnimationFrame(updateArrows);
 }
 
 
-// =========================
-// ЗАВАНТАЖЕННЯ КАТАЛОГУ
-// =========================
+
+
+
+
+
+
 
 async function loadCatalog(url, holderSelector) {
     const holder = document.querySelector(holderSelector);
@@ -194,7 +179,6 @@ async function loadCatalog(url, holderSelector) {
             .map(item => createServiceCard(item))
             .join("");
 
-        // Обробник кнопок через делегування подій
         holder.addEventListener("click", event => {
             const button = event.target.closest(".choose-service");
 
@@ -208,7 +192,6 @@ async function loadCatalog(url, holderSelector) {
             selectService(item);
         });
 
-        // Перетворюємо контейнер на карусель
         createCarousel(holder);
 
     } catch (error) {
@@ -224,9 +207,12 @@ async function loadCatalog(url, holderSelector) {
 }
 
 
-// =========================
-// ВИБІР ПОСЛУГИ
-// =========================
+
+
+
+
+
+
 
 function selectService(item) {
     const serviceCategory = document.getElementById("service-category");
@@ -235,13 +221,10 @@ function selectService(item) {
 
     if (!serviceCategory || !detailsInput || !form) return;
 
-    // Обираємо категорію "Свята й події"
     serviceCategory.value = "events";
 
-    // Запускаємо наявну логіку форми
     serviceCategory.dispatchEvent(new Event("change"));
 
-    // Заповнюємо поле послуги
     if (item.custom) {
         detailsInput.value = "";
         detailsInput.placeholder =
@@ -252,22 +235,22 @@ function selectService(item) {
             "Перерахуйте послуги, які бажаєте замовити...";
     }
 
-    // Переходимо до форми
     form.scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
 
-    // Фокусуємо поле
     setTimeout(() => {
         detailsInput.focus({ preventScroll: true });
     }, 500);
 }
 
 
-// =========================
-// ГАЛЕРЕЯ
-// =========================
+
+
+
+
+
 
 async function loadGallery() {
     const holder = document.querySelector(".galery-holder");
@@ -306,9 +289,8 @@ async function loadGallery() {
 }
 
 
-// =========================
-// ЗАПУСК УСІХ КАТАЛОГІВ
-// =========================
+
+
 
 catalogs.forEach(catalog => {
     loadCatalog(catalog.url, catalog.holder);
